@@ -1,0 +1,13 @@
+{
+  "name": "stem-statics-portfolio",
+  "version": "1.0.0",
+  "description": "STEM Statics Official Company Portfolio & Admin CMS (Parent Company: Scientific Solution)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

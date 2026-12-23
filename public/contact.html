@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book School Demo &amp; Contact — STEM Statics</title>
+  <link rel="icon" type="image/png" href="/assets/STEM_Statics_U7_Icon_512.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="contact">
+  <header id="siteHeader"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> / Contact &amp; Enquiry</div>
+        <h1>Bring STEM Statics to Your School</h1>
+        <p>Request a customized Composite &amp; Robotics Lab quotation, sample Class 1–12 Help Book PDF, or an on-campus demo session.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" style="border-bottom:none;">
+      <div class="container enq-grid">
+        <div>
+          <h2 style="font-size:24px;font-weight:800;margin-bottom:8px;">Direct School Support Desk</h2>
+          <p style="color:var(--muted);font-size:14.5px;">Speak directly with our lab setup team for kit pricing, room layout requirements, or workshop schedules.</p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span>Parent Company</span>
+              <strong>Scientific Solution</strong>
+            </div>
+            <div class="contact-row">
+              <span>Phone &amp; WhatsApp Enquiries</span>
+              <strong><a href="tel:+919211067540">9211067540</a> &nbsp;/&nbsp; <a href="tel:+919466745403">9466745403</a></strong>
+            </div>
+            <div class="contact-row">
+              <span>Service Coverage</span>
+              <strong>Composite &amp; Robotics Skill Labs (Class 1–12 &bull; Pan India)</strong>
+            </div>
+          </div>
+        </div>
+
+        <form id="enquiryForm" class="enq-form">
+          <div class="form-2">
+            <div class="field">
+              <label for="schoolName">School / Institution Name *</label>
+              <input id="schoolName" required placeholder="e.g. Guru Harkrishan Public School" />
+            </div>
+            <div class="field">
+              <label for="contactName">Your Name &amp; Role *</label>
+              <input id="contactName" required placeholder="e.g. Principal / Coordinator" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp Number *</label>
+              <input id="phone" type="tel" required placeholder="10-digit mobile number" />
+            </div>
+            <div class="field">
+              <label for="city">City &amp; State</label>
+              <input id="city" placeholder="e.g. Karnal, Haryana" />
+            </div>
+            <div class="field">
+              <label for="classesInterest">Lab Scope</label>
+              <select id="classesInterest">
+                <option value="Complete Class 1 to 12 Lab">Complete Class 1 to 12 Lab</option>
+                <option value="Foundation (Class 1 to 4)">Foundation (Class 1 to 4)</option>
+                <option value="Explorer (Class 5 to 8)">Explorer (Class 5 to 8)</option>
+                <option value="Builder (Class 9 to 12)">Builder &amp; Innovator (Class 9 to 12)</option>
+                <option value="50 Major Club Bucket Lab">50 Major Club Bucket Setup</option>
+                <option value="School STEM Workshop">School Hands-On Workshop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="studentCount">Approx. Students / Kits</label>
+              <input id="studentCount" placeholder="e.g. 30 kits / 400 students" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Requirements / Notes</label>
+            <textarea id="message" rows="3" placeholder="Mention preferred callback time or specific lab requirements..."></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" id="enqSubmitBtn">Submit Enquiry</button>
+            <a class="btn btn-teal" href="https://wa.me/919211067540?text=Hello%20STEM%20Statics%2C%20I%20would%20like%20to%20enquire%20about%20setting%20up%20a%20Robotics%20%26%20Composite%20Skill%20Lab%20in%20our%20school." target="_blank" rel="noopener">
+              Enquire on WhatsApp
+            </a>
+          </div>
+          <div id="enqStatus"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+  <script src="/layout.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

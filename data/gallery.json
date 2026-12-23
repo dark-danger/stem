@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gal_c270ca87",
+    "filename": "seed_Class_6_Gemini_Lab_Photo.jpg",
+    "url": "/uploads/gallery/seed_Class_6_Gemini_Lab_Photo.jpg",
+    "title": "4WD Ultrasonic Autonomous Robot Build",
+    "category": "Hardware & Kits",
+    "school": "STEM Statics Lab Kit",
+    "createdAt": "2026-12-23T10:19:57.862Z"
+  },
+  {
+    "id": "gal_471b65fb",
+    "filename": "seed_Class_7_Gemini_Lab_Photo.jpg",
+    "url": "/uploads/gallery/seed_Class_7_Gemini_Lab_Photo.jpg",
+    "title": "Multi-Sensor Line Follower Chassis",
+    "category": "Hardware & Kits",
+    "school": "STEM Statics Lab Kit",
+    "createdAt": "2026-12-23T10:19:57.874Z"
+  },
+  {
+    "id": "gal_b798e71c",
+    "filename": "seed_Class_4_Gemini_Lab_Photo.jpg",
+    "url": "/uploads/gallery/seed_Class_4_Gemini_Lab_Photo.jpg",
+    "title": "Automated Ultrasonic Toll Barrier Prototype",
+    "category": "Workshops & Exhibitions",
+    "school": "Foundation Kit (Class 1-4)",
+    "createdAt": "2026-12-23T10:19:57.876Z"
+  },
+  {
+    "id": "gal_d19e7aee",
+    "filename": "seed_Class_3_Gemini_Lab_Photo.jpg",
+    "url": "/uploads/gallery/seed_Class_3_Gemini_Lab_Photo.jpg",
+    "title": "Traffic Signal Controller on Breadboard",
+    "category": "Students & Classroom",
+    "school": "Foundation Kit (Class 1-4)",
+    "createdAt": "2026-12-23T10:19:57.878Z"
+  },
+  {
+    "id": "gal_20baddd1",
+    "filename": "seed_Class_2_Gemini_Lab_Photo.jpg",
+    "url": "/uploads/gallery/seed_Class_2_Gemini_Lab_Photo.jpg",
+    "title": "RGB Push-Button Night Lamp Circuit",
+    "category": "Hardware & Kits",
+    "school": "Starter Kit Build",
+    "createdAt": "2026-12-23T10:19:57.881Z"
+  }
+]

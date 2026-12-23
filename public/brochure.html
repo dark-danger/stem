@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Statics — Complete School Portfolio &amp; Lab Brochure</title>
+  <link rel="icon" type="image/png" href="/assets/STEM_Statics_U7_Icon_512.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body.brochure-body {
+      background: #ffffff;
+    }
+
+    .print-toolbar {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brochure-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    .brochure-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brochure-topbar .brand-logo {
+      height: 44px;
+    }
+
+    .brochure-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .brochure-meta strong {
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .b-page {
+      padding: 26px 28px 28px;
+      border-bottom: 2px dashed #cbd5e1;
+      background: var(--bg);
+    }
+
+    .b-page.alt {
+      background: #ffffff;
+    }
+
+    .b-page:last-of-type {
+      border-bottom: none;
+    }
+
+    .b-section-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    /* Compact layout adjustments so A4 pages breathe nicely without clipping */
+    .brochure-body .hero {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+    }
+
+    .brochure-body .hero-grid {
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+    }
+
+    .brochure-body .hero h1 {
+      font-size: 31px;
+      margin-bottom: 10px;
+    }
+
+    .brochure-body .hero-lead {
+      font-size: 13.8px;
+      margin-bottom: 16px;
+    }
+
+    .brochure-body .hero-facts {
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+
+    .brochure-body .fact strong {
+      font-size: 19px;
+    }
+
+    .brochure-body .hero-photo-frame img {
+      height: 235px;
+    }
+
+    .brochure-body .sec-head {
+      margin-bottom: 16px;
+    }
+
+    .brochure-body .sec-head h2 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .brochure-body .sec-head p {
+      font-size: 13.5px;
+    }
+
+    .brochure-body .stage-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .brochure-body .stage-card {
+      padding: 15px;
+      background: #ffffff;
+    }
+
+    .brochure-body .stage-card h3 {
+      font-size: 15px;
+    }
+
+    .brochure-body .stage-card p {
+      font-size: 12.2px;
+      line-height: 1.45;
+    }
+
+    .brochure-body .pillars {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .brochure-body .pillar {
+      padding: 15px;
+    }
+
+    .brochure-body .pillar h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .brochure-body .pillar p {
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .brochure-body .kit-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .brochure-body .kit-card {
+      padding: 15px;
+      background: var(--bg);
+    }
+
+    .brochure-body .kit-card h3 {
+      font-size: 15px;
+    }
+
+    .brochure-body .kit-list {
+      font-size: 11.8px;
+      gap: 5px 10px;
+      line-height: 1.42;
+    }
+
+    .brochure-body .gal-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .brochure-body .gal-card img {
+      height: 145px;
+    }
+
+    .brochure-body .gal-body {
+      padding: 9px 11px;
+    }
+
+    .brochure-body .gal-title {
+      font-size: 13px;
+    }
+
+    .brochure-body .fb-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .brochure-body .fb-card {
+      padding: 14px;
+    }
+
+    .brochure-body .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .brochure-body .cta-band {
+      padding: 20px 22px;
+      margin-top: 18px;
+      flex-wrap: nowrap;
+    }
+
+    .brochure-body .cta-band h2 {
+      font-size: 18.5px;
+    }
+
+    .brochure-body .cta-band p {
+      font-size: 13px;
+    }
+
+    .brochure-body .footer {
+      padding: 16px 28px;
+      font-size: 12.5px;
+    }
+
+    .brochure-body .stage-card,
+    .brochure-body .pillar,
+    .brochure-body .kit-card,
+    .brochure-body .gal-card,
+    .brochure-body .fb-card,
+    .brochure-body .contact-row,
+    .brochure-body .cta-band,
+    .brochure-body .hero {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    @media print {
+      .print-toolbar {
+        display: none !important;
+      }
+      .brochure-wrap {
+        max-width: none;
+        width: 100%;
+        background: #ffffff;
+      }
+      .b-page {
+        border-bottom: none;
+        padding: 12px 10px 14px;
+        border-radius: 10px;
+      }
+      .brochure-topbar {
+        padding: 0 6px 12px;
+      }
+      .brochure-body .footer {
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-top: 14px;
+      }
+    }
+  </style>
+</head>
+<body class="brochure-body">
+  <div class="print-toolbar">
+    <span><strong>STEM Statics</strong> — Print-Ready Website Portfolio Brochure</span>
+    <div style="display:flex;gap:10px;">
+      <a class="btn btn-outline btn-sm" href="/" style="color:#0f172a;">Back to Website</a>
+      <button type="button" class="btn btn-teal btn-sm" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="brochure-wrap">
+    <!-- Top Brand Header -->
+    <div class="brochure-topbar">
+      <img class="brand-logo" src="/assets/STEM_Statics_U7_Transparent_BG.png" alt="STEM Statics - Endless Innovation" />
+      <div class="brochure-meta">
+        <strong>Parent Company: Scientific Solution</strong><br />
+        <span style="white-space:nowrap;">Composite, Robotics &amp; IoT Skill Labs (Class 1–12) &bull; Call / WhatsApp: <strong>9211067540 / 9466745403</strong></span>
+      </div>
+    </div>
+
+    <!-- PAGE 1: HOME & 3-STAGE ARCHITECTURE -->
+    <section class="b-page alt">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Parent Company: Scientific Solution</span>
+            <h1>Composite, Robotics &amp; IoT Skill Labs for Schools.</h1>
+            <p class="hero-lead">
+              We design and set up complete hands-on Robotics, Electronics, and Composite Skill Labs for
+              Classes 1 to 12 featuring <strong>384+ guided hardware projects</strong>, 1-student modular kits,
+              wired circuit Help Books, offline coding tools, and faculty training.
+            </p>
+            <div class="hero-facts">
+              <div class="fact"><strong>384+</strong><span>Class 1–12 Projects</span></div>
+              <div class="fact"><strong>32 / Yr</strong><span>Projects Per Class</span></div>
+              <div class="fact"><strong>50+</strong><span>Major Club Builds</span></div>
+              <div class="fact"><strong>1 Kid</strong><span>Dedicated Lab Kit</span></div>
+            </div>
+          </div>
+
+          <div class="hero-photo-frame">
+            <img id="heroFeatureImg" src="/assets/STEM_Statics_U7_Icon_512.png" alt="STEM Statics Lab Hardware" />
+            <div class="hero-photo-cap">
+              <strong id="heroFeatureTitle">4WD Ultrasonic Autonomous Robot Build</strong>
+              <span>Class 1–12 &bull; 5V Safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="sec-head">
+          <div>
+            <h2>Progressive School Lab Architecture (384+ Projects)</h2>
+            <p>Each grade band follows a structured 32-project/year practical track paired with its own 1-student hardware kit.</p>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">FOUNDATION &bull; CLASS 1 TO 4</div>
+              <h3>Circuits, Logic &amp; Everyday Sensors</h3>
+              <p>128+ safe 5V breadboard &amp; Arduino UNO projects covering LEDs, buzzers, LDR, rain/soil/IR sensors, relays, and basic switches.</p>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--teal);">Paired with Foundation Kit (45 Items)</div>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">EXPLORER &bull; CLASS 5 TO 8</div>
+              <h3>Autonomous Robotics &amp; Displays</h3>
+              <p>128+ hands-on robotics builds with 4WD robot chassis, L298N motor drivers, ultrasonic sensors, OLED/LCD displays, HC-05 Bluetooth, and RFID.</p>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--teal);">Paired with Explorer Kit (54 Items)</div>
+          </div>
+
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">BUILDER &amp; CLUB &bull; CLASS 9 TO 12</div>
+              <h3>ESP32 IoT, AI Vision &amp; 50+ Club Builds</h3>
+              <p>128+ senior automation/IoT systems plus 50+ exhibition-grade Club projects including 4DOF robotic arms, mecanum rovers, and ESP32-CAM.</p>
+            </div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--teal);">Paired with Builder &amp; Mega Club Gear</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT & ACADEMIC DELIVERY MODEL -->
+    <section class="b-page page-break">
+      <span class="b-section-tag">01 &bull; About STEM Statics &amp; Setup Model</span>
+      <div class="sec-head">
+        <div>
+          <h2>How STEM Statics Sets Up Your School Lab</h2>
+          <p>Everything is engineered for real classroom execution — not theory slides or loose unverified components.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01 / LAB INFRASTRUCTURE</div>
+          <h3>Composite &amp; Robotics Lab</h3>
+          <p>Complete workstation layout, safe soldering &amp; power zones, tool stations (screwdrivers, pliers, multimeters, goggles, fire safety), and organizer storage.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 / STRUCTURED SYLLABUS</div>
+          <h3>32 Real Projects / Class</h3>
+          <p>10-month school plan (Month 1 safety, 4 builds per month across Months 2–9, Month 10 exhibition) covering 384+ graded projects plus 50+ Club mega builds.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 / STEP-BY-STEP GUIDES</div>
+          <h3>Pin-to-Pin Help Books</h3>
+          <p>Every project comes with a wired breadboard circuit diagram, exact Arduino/ESP32 &harr; sensor pin connection table, <code>.ino</code> sketch code, and troubleshooting.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04 / OFFLINE &amp; TRAINING</div>
+          <h3>Zero-Wi-Fi Coding + Training</h3>
+          <p>Works smoothly on standard school PCs without fast internet, backed by faculty orientation and year-round support from Scientific Solution.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <div class="sec-head">
+          <div>
+            <h2>10-Month Academic Delivery Model</h2>
+            <p>Designed around real school calendars, periodic exams, and annual science exhibitions.</p>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">MONTH 1</div>
+              <h3>Lab Safety, Tools &amp; Fundamentals</h3>
+              <p>Students learn DC voltage safety, multimeter checks, breadboard bus rails, resistor color codes, soldering safety, and kit inventory discipline.</p>
+            </div>
+          </div>
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">MONTHS 2 TO 9</div>
+              <h3>4 Guided Builds Every Month</h3>
+              <p>32 annual projects per class taught weekly with pre-verified Help Book diagrams, pin tables, and tested <code>.ino</code> sketches.</p>
+            </div>
+          </div>
+          <div class="stage-card">
+            <div>
+              <div class="pillar-num">MONTH 10</div>
+              <h3>Annual STEM &amp; Robotics Exhibition</h3>
+              <p>Selected student teams build large showcase projects from our 50+ Major Club Bucket for parents, management, and inter-school events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: PER-STUDENT KITS & LAB TOOLS BOM -->
+    <section class="b-page alt page-break">
+      <span class="b-section-tag">02 &bull; Hardware Kits &amp; Lab Tool Standards</span>
+      <div class="sec-head">
+        <div>
+          <h2>Per-Student Kit &amp; Lab Tool Standards</h2>
+          <p>Every student receives an individual modular kit box scaled to their grade level — plus full school lab soldering, tool, and safety gear.</p>
+        </div>
+      </div>
+
+      <div class="kit-grid">
+        <div class="kit-card">
+          <div class="kit-card-top">
+            <h3>Foundation Kit</h3>
+            <span class="kit-badge">Class 1 to 4 &bull; 45 Items</span>
+          </div>
+          <ul class="kit-list">
+            <li><strong>Microcontroller:</strong> Arduino UNO &times; 2</li>
+            <li><strong>Jumper Wires:</strong> 120 Pcs (M-M/M-F/F-F)</li>
+            <li><strong>Battery Cells &amp; Holders:</strong> 4 Pcs each</li>
+            <li><strong>LED Pack:</strong> 100 Pcs (R/G/Y/B/W/RGB)</li>
+            <li><strong>Sensors:</strong> LDR, Soil, Rain, IR, Touch, Sound, Flame, Temp, Tilt</li>
+            <li><strong>Outputs:</strong> Servo, Relay, Toy Motor, LCD, 7-Seg, Buzzers</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-top">
+            <h3>Explorer Kit</h3>
+            <span class="kit-badge">Class 5 to 8 &bull; 54 Items</span>
+          </div>
+          <ul class="kit-list">
+            <li><strong>Microcontroller:</strong> Arduino UNO &times; 2</li>
+            <li><strong>Drive Kit:</strong> 4WD Chassis, 4 Motors, 4 Wheels, L298N</li>
+            <li><strong>Jumper Wires:</strong> 120 Pcs + 2 Breadboards</li>
+            <li><strong>Li-ion Cells &amp; Holders:</strong> 4 Pcs each + Charger</li>
+            <li><strong>Sensors:</strong> 2&times; HC-SR04, 3&times; IR, DHT11, PIR, Gas, Flame, Color</li>
+            <li><strong>Comms &amp; Display:</strong> HC-05 BT, RFID, OLED, LCD, Dot Matrix</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-top">
+            <h3>Builder &amp; Innovator Kit</h3>
+            <span class="kit-badge">Class 9 to 12 &bull; 51 Items</span>
+          </div>
+          <ul class="kit-list">
+            <li><strong>Controllers:</strong> ESP32 &times; 2, Arduino UNO &times; 2, NodeMCU &times; 2</li>
+            <li><strong>Drive Kit:</strong> 4WD Chassis, 4 Motors, 4 Wheels, L298N</li>
+            <li><strong>Power &amp; Wires:</strong> 4&times; 18650, 4&times; Holders, LM2596, 120 Jumpers</li>
+            <li><strong>IoT &amp; Logs:</strong> 4-Ch Relay, MicroSD + 8GB, DS3231 RTC</li>
+            <li><strong>Comms:</strong> SIM800L GSM, 433MHz/nRF24, HC-05, RFID</li>
+            <li><strong>Sensors:</strong> MQ-2, MQ-135, ACS712, Cap Soil, Ultrasonic</li>
+          </ul>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-top">
+            <h3>Mega Club Kit + Lab Tools &amp; Safety</h3>
+            <span class="kit-badge">50+ Club Builds + Lab Gear</span>
+          </div>
+          <ul class="kit-list">
+            <li><strong>Mega Hardware:</strong> 4DOF Arm, Mecanum Wheels, ESP32-CAM</li>
+            <li><strong>Advanced Sensors:</strong> MPU6050, Fingerprint, GPS, Solar, EEG</li>
+            <li><strong>Hand Tools:</strong> Screwdrivers, Plier/Plucker, Tweezers, Mini Hammer</li>
+            <li><strong>Soldering Station:</strong> 35W Iron, Stand, Mat, Fume Fan, Multimeter</li>
+            <li><strong>Consumables:</strong> 100 LEDs, 120 Jumpers, Glue Gun, Solder &amp; Flux</li>
+            <li><strong>Safety Compliance:</strong> Safety Goggles, Gloves, First Aid, Fire Ext.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h2>Turnkey School Composite &amp; Robotics Lab Package</h2>
+          <p>Includes 384+ Grade-Wise Projects, Pin-to-Pin Help Books, Offline Coding Environment, Faculty Training &amp; Spare Support.</p>
+        </div>
+        <div style="text-align:right;flex-shrink:0;white-space:nowrap;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:#99f6e4;font-weight:700;">Enquire Now</div>
+          <div style="font-size:17px;font-weight:800;">9211067540 / 9466745403</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LAB GALLERY, FEEDBACK & CONTACT -->
+    <section class="b-page page-break">
+      <span class="b-section-tag">03 &bull; Lab Hardware Showcase &amp; Enquiries</span>
+      <div class="sec-head">
+        <div>
+          <h2>Student Builds &amp; School Lab Gallery</h2>
+          <p>Real student prototypes, Composite Skill Lab hardware, and exhibition robotics kits.</p>
+        </div>
+      </div>
+
+      <div class="gal-grid" id="galleryGrid"></div>
+
+      <div id="feedbackSection" style="margin-top:20px;display:none;">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div>
+            <h2>School &amp; Educator Feedback</h2>
+          </div>
+        </div>
+        <div id="feedbackContainer"></div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div>
+            <h2>Bring STEM Statics to Your School</h2>
+            <p>Connect with our lab setup team for quotations, sample Help Books, or an on-campus demonstration.</p>
+          </div>
+        </div>
+
+        <div class="contact-strip">
+          <div class="contact-row">
+            <span>Parent Company</span>
+            <strong>Scientific Solution</strong>
+          </div>
+          <div class="contact-row">
+            <span>Call &amp; WhatsApp Desk</span>
+            <strong>9211067540 / 9466745403</strong>
+          </div>
+          <div class="contact-row">
+            <span>Service Coverage</span>
+            <strong>Class 1–12 Labs &bull; Pan India</strong>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer" style="margin-top:18px;border-radius:10px;">
+        <div class="footer-inner">
+          <div>
+            <strong>STEM Statics</strong> &bull; Endless Innovation &nbsp;|&nbsp; Parent Company: <strong>Scientific Solution</strong>
+          </div>
+          <div>
+            Call / WhatsApp: <strong>9211067540 / 9466745403</strong>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    (async function () {
+      try {
+        const gRes = await fetch('/api/gallery');
+        const gData = await gRes.json();
+        const items = (gData.items || []).slice(0, 6);
+        if (items.length) {
+          document.getElementById('heroFeatureImg').src = items[0].url;
+          document.getElementById('heroFeatureTitle').textContent = items[0].title;
+          document.getElementById('galleryGrid').innerHTML = items
+            .map(
+              (item) => `
+              <div class="gal-card">
+                <img src="${esc(item.url)}" alt="${esc(item.title)}" />
+                <div class="gal-body">
+                  <div class="gal-cat">${esc(item.category)}</div>
+                  <div class="gal-title">${esc(item.title)}</div>
+                  ${item.school ? `<div class="gal-school">${esc(item.school)}</div>` : ''}
+                </div>
+              </div>`
+            )
+            .join('');
+        }
+      } catch {}
+
+      try {
+        const fRes = await fetch('/api/feedback');
+        const fData = await fRes.json();
+        const fbs = (fData.items || []).slice(0, 4);
+        if (fbs.length) {
+          document.getElementById('feedbackSection').style.display = 'block';
+          document.getElementById('feedbackContainer').innerHTML = `<div class="fb-grid">${fbs
+            .map(
+              (f) => `
+              <div class="fb-card">
+                <div>
+                  <div class="fb-stars">${'★'.repeat(f.rating)}${'☆'.repeat(5 - f.rating)}</div>
+                  <p class="fb-quote" style="margin-top:6px;">“${esc(f.quote)}”</p>
+                </div>
+                <div class="fb-author">
+                  <strong>${esc(f.authorName)}</strong>
+                  <span>${esc(f.roleOrSchool)}${f.city ? `, ${esc(f.city)}` : ''}</span>
+                </div>
+              </div>`
+            )
+            .join('')}</div>`;
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

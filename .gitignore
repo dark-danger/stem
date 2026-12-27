@@ -3,3 +3,8 @@ node_modules/
 *.log
 .env
 data/curriculum.json
+data/sales.json
+data/operations.json
+data/employees.json
+data/expenses.json
+

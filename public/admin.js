@@ -64,12 +64,13 @@ $('logoutBtn').addEventListener('click', async () => {
 });
 
 // ==================== TABS ====================
+const ALL_TABS = ['overview', 'expenses', 'sales', 'operations', 'employees', 'gallery', 'feedback', 'enquiries'];
 document.querySelectorAll('[data-atab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.atab;
     document.querySelectorAll('[data-atab]').forEach((b) => b.classList.toggle('active', b === btn));
-    ['gallery', 'feedback', 'enquiries'].forEach((t) => {
-      $(`atab-${t}`).classList.toggle('hidden', t !== target);
+    ALL_TABS.forEach((t) => {
+      if ($(`atab-${t}`)) $(`atab-${t}`).classList.toggle('hidden', t !== target);
     });
   });
 });
@@ -151,7 +152,8 @@ async function loadAdminGallery() {
   const res = await fetch(`/api/gallery${q}`);
   const data = await res.json();
   const items = data.items || [];
-  if (cat === 'All') $('statPhotos').textContent = items.length;
+  if (cat === 'All' && $('statPhotos')) $('statPhotos').textContent = items.length;
+  if (window.loadBusinessModules && cat === 'All') loadAdminOverview();
 
   const grid = $('adminGalGrid');
   if (!items.length) {
@@ -239,7 +241,8 @@ async function loadAdminFeedback() {
   if (!res.ok) return;
   const data = await res.json();
   const items = data.items || [];
-  $('statFeedback').textContent = items.filter((x) => x.visible !== false).length;
+  if ($('statFeedback')) $('statFeedback').textContent = items.filter((x) => x.visible !== false).length;
+  if (typeof loadAdminOverview === 'function') loadAdminOverview();
 
   const wrap = $('adminFbList');
   if (!items.length) {
@@ -291,7 +294,8 @@ async function loadAdminEnquiries() {
   if (!res.ok) return;
   const data = await res.json();
   const items = data.items || [];
-  $('statEnquiries').textContent = items.length;
+  if ($('statEnquiries')) $('statEnquiries').textContent = items.length;
+  if (typeof loadAdminOverview === 'function') loadAdminOverview();
 
   const tbody = $('adminEnqBody');
   if (!items.length) {
@@ -316,7 +320,8 @@ async function loadAdminEnquiries() {
           </select>
         </td>
         <td>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-conv-enq="${esc(e.id)}">+ Sales Deal</button>
             <a class="btn btn-teal btn-sm" href="${esc(waUrl)}" target="_blank" rel="noopener">WhatsApp</a>
             <button type="button" class="btn btn-danger btn-sm" data-del-enq="${esc(e.id)}">Delete</button>
           </div>
@@ -324,6 +329,37 @@ async function loadAdminEnquiries() {
       </tr>`;
     })
     .join('');
+
+  tbody.querySelectorAll('[data-conv-enq]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const enq = items.find((x) => x.id === btn.dataset.convEnq);
+      if (!enq) return;
+      const amt = prompt(`Estimated Total Deal Value (₹) for ${enq.schoolName}:`, '125000');
+      if (amt === null) return;
+      await apiFetch('/api/admin/sales', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          schoolName: enq.schoolName,
+          city: enq.city,
+          contactPerson: enq.contactName,
+          phone: enq.phone,
+          packageType: enq.classesInterest,
+          totalAmount: Number(amt) || 0,
+          receivedAmount: 0,
+          stage: 'Lead',
+          notes: enq.message,
+        }),
+      });
+      await apiFetch(`/api/admin/enquiries/${encodeURIComponent(enq.id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'Demo Scheduled' }),
+      });
+      loadAllAdmin();
+      alert(`${enq.schoolName} added to Sales & Payments tab!`);
+    });
+  });
 
   tbody.querySelectorAll('[data-enq-status]').forEach((sel) => {
     sel.addEventListener('change', async () => {
@@ -345,6 +381,7 @@ async function loadAdminEnquiries() {
 }
 
 function loadAllAdmin() {
+  if (typeof window.loadBusinessModules === 'function') window.loadBusinessModules();
   loadAdminGallery();
   loadAdminFeedback();
   loadAdminEnquiries();

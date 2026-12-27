@@ -15,6 +15,10 @@ const UPLOAD_GALLERY_DIR = path.join(ROOT_DIR, 'uploads', 'gallery');
 const GALLERY_DB = path.join(DATA_DIR, 'gallery.json');
 const FEEDBACK_DB = path.join(DATA_DIR, 'feedback.json');
 const ENQUIRIES_DB = path.join(DATA_DIR, 'enquiries.json');
+const SALES_DB = path.join(DATA_DIR, 'sales.json');
+const OPERATIONS_DB = path.join(DATA_DIR, 'operations.json');
+const EMPLOYEES_DB = path.join(DATA_DIR, 'employees.json');
+const EXPENSES_DB = path.join(DATA_DIR, 'expenses.json');
 
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASS = process.env.ADMIN_PASS || '9211067540';
@@ -60,11 +64,10 @@ function initDatabases() {
     }
     fs.writeFileSync(GALLERY_DB, JSON.stringify(initial, null, 2));
   }
-  if (!fs.existsSync(FEEDBACK_DB)) {
-    fs.writeFileSync(FEEDBACK_DB, JSON.stringify([], null, 2));
-  }
-  if (!fs.existsSync(ENQUIRIES_DB)) {
-    fs.writeFileSync(ENQUIRIES_DB, JSON.stringify([], null, 2));
+  for (const dbPath of [FEEDBACK_DB, ENQUIRIES_DB, SALES_DB, OPERATIONS_DB, EMPLOYEES_DB, EXPENSES_DB]) {
+    if (!fs.existsSync(dbPath)) {
+      fs.writeFileSync(dbPath, JSON.stringify([], null, 2));
+    }
   }
 }
 initDatabases();
@@ -326,6 +329,219 @@ app.delete('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
   list.splice(idx, 1);
   writeJson(ENQUIRIES_DB, list);
   res.json({ ok: true });
+});
+
+// ==================== BUSINESS ERP (SALES, MANAGEMENT, EMPLOYEES, EXPENSES) ====================
+const num = (v) => Math.max(0, Number(v) || 0);
+const txt = (v, max = 120) => String(v || '').trim().slice(0, max);
+
+function registerCrudRoutes(slug, dbFile, prefix, normalizeFn, updateFn) {
+  app.get(`/api/admin/${slug}`, requireAdmin, (_req, res) => {
+    res.json({ items: readJson(dbFile, []) });
+  });
+
+  app.post(`/api/admin/${slug}`, requireAdmin, (req, res) => {
+    const result = normalizeFn(req.body || {});
+    if (result.error) return res.status(400).json({ error: result.error });
+    const list = readJson(dbFile, []);
+    const item = {
+      id: `${prefix}_${crypto.randomBytes(4).toString('hex')}`,
+      ...result.data,
+      createdAt: new Date().toISOString(),
+    };
+    list.unshift(item);
+    writeJson(dbFile, list);
+    res.status(201).json({ ok: true, item });
+  });
+
+  app.patch(`/api/admin/${slug}/:id`, requireAdmin, (req, res) => {
+    const list = readJson(dbFile, []);
+    const item = list.find((x) => x.id === req.params.id);
+    if (!item) return res.status(404).json({ error: 'Record not found.' });
+    updateFn(item, req.body || {});
+    item.updatedAt = new Date().toISOString();
+    writeJson(dbFile, list);
+    res.json({ ok: true, item });
+  });
+
+  app.delete(`/api/admin/${slug}/:id`, requireAdmin, (req, res) => {
+    const list = readJson(dbFile, []);
+    const idx = list.findIndex((x) => x.id === req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Record not found.' });
+    list.splice(idx, 1);
+    writeJson(dbFile, list);
+    res.json({ ok: true });
+  });
+}
+
+// 1. Sales & School Deals
+registerCrudRoutes(
+  'sales',
+  SALES_DB,
+  'sal',
+  (b) => {
+    const schoolName = txt(b.schoolName, 120);
+    if (!schoolName) return { error: 'School / Client Name is required.' };
+    const totalAmount = num(b.totalAmount);
+    const receivedAmount = Math.min(totalAmount, num(b.receivedAmount));
+    return {
+      data: {
+        schoolName,
+        city: txt(b.city, 60),
+        contactPerson: txt(b.contactPerson, 80),
+        phone: txt(b.phone, 20),
+        packageType: txt(b.packageType || 'Complete Class 1-12 Lab', 80),
+        kitsCount: num(b.kitsCount),
+        totalAmount,
+        receivedAmount,
+        balanceDue: Math.max(0, totalAmount - receivedAmount),
+        stage: txt(b.stage || 'Lead', 40),
+        dealDate: txt(b.dealDate || new Date().toISOString().slice(0, 10), 20),
+        notes: txt(b.notes, 400),
+      },
+    };
+  },
+  (item, b) => {
+    if (b.stage !== undefined) item.stage = txt(b.stage, 40);
+    if (b.totalAmount !== undefined) item.totalAmount = num(b.totalAmount);
+    if (b.receivedAmount !== undefined) item.receivedAmount = num(b.receivedAmount);
+    if (b.addPayment !== undefined) item.receivedAmount = num(item.receivedAmount) + num(b.addPayment);
+    if (b.notes !== undefined) item.notes = txt(b.notes, 400);
+    item.balanceDue = Math.max(0, num(item.totalAmount) - num(item.receivedAmount));
+  }
+);
+
+// 2. Lab Operations & Inventory / Setup Management
+registerCrudRoutes(
+  'operations',
+  OPERATIONS_DB,
+  'ops',
+  (b) => {
+    const taskTitle = txt(b.taskTitle, 140);
+    const schoolName = txt(b.schoolName, 120);
+    if (!taskTitle || !schoolName) return { error: 'Task Title and School / Unit Name are required.' };
+    return {
+      data: {
+        schoolName,
+        taskTitle,
+        assignedTo: txt(b.assignedTo, 80),
+        kitsOrItems: txt(b.kitsOrItems, 160),
+        stage: txt(b.stage || 'Planned', 40),
+        targetDate: txt(b.targetDate, 20),
+        notes: txt(b.notes, 400),
+      },
+    };
+  },
+  (item, b) => {
+    if (b.stage !== undefined) item.stage = txt(b.stage, 40);
+    if (b.assignedTo !== undefined) item.assignedTo = txt(b.assignedTo, 80);
+    if (b.kitsOrItems !== undefined) item.kitsOrItems = txt(b.kitsOrItems, 160);
+    if (b.notes !== undefined) item.notes = txt(b.notes, 400);
+  }
+);
+
+// 3. Employees & Trainers
+registerCrudRoutes(
+  'employees',
+  EMPLOYEES_DB,
+  'emp',
+  (b) => {
+    const name = txt(b.name, 80);
+    if (!name) return { error: 'Employee Name is required.' };
+    return {
+      data: {
+        name,
+        role: txt(b.role || 'Robotics Trainer', 60),
+        phone: txt(b.phone, 20),
+        monthlySalary: num(b.monthlySalary),
+        joiningDate: txt(b.joiningDate || new Date().toISOString().slice(0, 10), 20),
+        assignedLocation: txt(b.assignedLocation, 100),
+        status: txt(b.status || 'Active', 30),
+        notes: txt(b.notes, 300),
+      },
+    };
+  },
+  (item, b) => {
+    if (b.status !== undefined) item.status = txt(b.status, 30);
+    if (b.monthlySalary !== undefined) item.monthlySalary = num(b.monthlySalary);
+    if (b.assignedLocation !== undefined) item.assignedLocation = txt(b.assignedLocation, 100);
+    if (b.role !== undefined) item.role = txt(b.role, 60);
+  }
+);
+
+// 4. Expenses & Financial Tracker
+registerCrudRoutes(
+  'expenses',
+  EXPENSES_DB,
+  'exp',
+  (b) => {
+    const title = txt(b.title, 140);
+    const amount = num(b.amount);
+    if (!title || amount <= 0) return { error: 'Expense Description and Amount (> 0) are required.' };
+    return {
+      data: {
+        date: txt(b.date || new Date().toISOString().slice(0, 10), 20),
+        category: txt(b.category || 'Components & Kits Purchase', 60),
+        title,
+        vendorOrPerson: txt(b.vendorOrPerson, 100),
+        amount,
+        paymentMode: txt(b.paymentMode || 'UPI', 30),
+        paidBy: txt(b.paidBy || 'Scientific Solution', 60),
+        notes: txt(b.notes, 300),
+      },
+    };
+  },
+  (item, b) => {
+    if (b.category !== undefined) item.category = txt(b.category, 60);
+    if (b.amount !== undefined) item.amount = num(b.amount);
+    if (b.paymentMode !== undefined) item.paymentMode = txt(b.paymentMode, 30);
+    if (b.notes !== undefined) item.notes = txt(b.notes, 300);
+  }
+);
+
+// 5. Business Overview & P&L Summary
+app.get('/api/admin/overview', requireAdmin, (_req, res) => {
+  const sales = readJson(SALES_DB, []);
+  const ops = readJson(OPERATIONS_DB, []);
+  const employees = readJson(EMPLOYEES_DB, []);
+  const expenses = readJson(EXPENSES_DB, []);
+  const enquiries = readJson(ENQUIRIES_DB, []);
+  const gallery = readJson(GALLERY_DB, []);
+  const feedback = readJson(FEEDBACK_DB, []);
+
+  const totalSales = sales.reduce((s, d) => s + num(d.totalAmount), 0);
+  const totalCollected = sales.reduce((s, d) => s + num(d.receivedAmount), 0);
+  const totalPending = sales.reduce((s, d) => s + Math.max(0, num(d.totalAmount) - num(d.receivedAmount)), 0);
+  const totalExpense = expenses.reduce((s, x) => s + num(x.amount), 0);
+  const netProfitCollected = totalCollected - totalExpense;
+  const activeEmployees = employees.filter((e) => e.status === 'Active');
+  const monthlyPayroll = activeEmployees.reduce((s, e) => s + num(e.monthlySalary), 0);
+
+  const expenseByCategory = {};
+  for (const x of expenses) {
+    const cat = x.category || 'Misc / Other';
+    expenseByCategory[cat] = (expenseByCategory[cat] || 0) + num(x.amount);
+  }
+
+  res.json({
+    totalSales,
+    totalCollected,
+    totalPending,
+    totalExpense,
+    netProfitCollected,
+    dealsCount: sales.length,
+    activeOpsCount: ops.filter((o) => o.stage !== 'Live & Handover').length,
+    totalOpsCount: ops.length,
+    activeEmployeesCount: activeEmployees.length,
+    monthlyPayroll,
+    newEnquiriesCount: enquiries.filter((e) => e.status === 'New').length,
+    totalEnquiriesCount: enquiries.length,
+    galleryCount: gallery.length,
+    feedbackCount: feedback.length,
+    expenseByCategory,
+    recentPendingSales: sales.filter((d) => num(d.balanceDue) > 0).slice(0, 5),
+    recentExpenses: expenses.slice(0, 5),
+  });
 });
 
 app.use((err, _req, res, next) => {

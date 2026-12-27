@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — STEM Statics</title>
+  <title>Business Admin &amp; CMS — STEM Statics</title>
   <link rel="icon" type="image/png" href="/assets/STEM_Statics_U7_Icon_512.png" />
   <link rel="stylesheet" href="/styles.css" />
   <style>
-    .admin-wrap { max-width: 1120px; margin: 28px auto 60px; padding: 0 20px; }
+    .admin-wrap { max-width: 1220px; margin: 24px auto 60px; padding: 0 20px; }
     .login-card { max-width: 410px; margin: 70px auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
-    .panel-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+    .panel-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
     .drop-area { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 22px; text-align: center; background: #faf9f6; cursor: pointer; margin-bottom: 12px; }
     .drop-area.drag { border-color: var(--teal); background: var(--teal-soft); }
     .thumb-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
@@ -22,14 +22,33 @@
     .row-btns { display: flex; gap: 6px; margin-top: auto; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-danger:hover { background: #b91c1c; }
-    .enq-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .enq-table th { background: var(--ink); color: #fff; padding: 9px 10px; text-align: left; }
-    .enq-table td { border: 1px solid var(--border); padding: 9px 10px; vertical-align: top; }
+    .enq-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    .enq-table th { background: var(--ink); color: #fff; padding: 9px 10px; text-align: left; white-space: nowrap; }
+    .enq-table td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
     .hidden { display: none !important; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
-    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .stat-box span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .stat-box strong { display: block; font-size: 24px; color: var(--ink); margin-top: 2px; }
+    .stats-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; }
+    .stat-box span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-box strong { display: block; font-size: 20px; color: var(--ink); margin-top: 3px; }
+    .stat-box small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .stat-box.expense strong { color: #dc2626; }
+    .stat-box.profit strong { color: #16a34a; }
+    .stat-box.loss strong { color: #dc2626; }
+    .form-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .form-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--teal); border-radius: 99px; }
+    .bar-fill.exp { background: #dc2626; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: var(--ink); }
+    .pill.due { background: #fee2e2; color: #991b1b; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .toolbar-inline { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar-inline input, .toolbar-inline select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; }
+    @media (max-width: 1060px) { .stats-row { grid-template-columns: repeat(3, 1fr); } .form-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .stats-row, .form-3, .form-4, .ov-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -37,7 +56,7 @@
     <div class="container topbar-inner">
       <div style="display:flex;align-items:center;gap:14px;">
         <img class="brand-logo" src="/assets/STEM_Statics_U7_Transparent_BG.png" alt="STEM Statics" />
-        <span style="font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:6px;">Admin CMS</span>
+        <span style="font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:6px;">Business Admin &amp; CMS</span>
       </div>
       <div style="display:flex;gap:10px;align-items:center;">
         <a class="btn btn-outline btn-sm" href="/">View Website</a>
@@ -49,7 +68,7 @@
   <!-- LOGIN VIEW -->
   <section id="loginView" class="login-card">
     <h2 style="margin-bottom:6px;">STEM Statics Admin Login</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Upload student/lab photos, publish school feedback, and manage enquiries.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Manage Sales, Lab Operations, Employees, Expenses, Gallery Photos &amp; Enquiries.</p>
     <form id="loginForm">
       <div class="field">
         <label for="loginUser">Username</label>
@@ -66,20 +85,380 @@
 
   <!-- DASHBOARD VIEW -->
   <main id="dashView" class="admin-wrap hidden">
+    <!-- Top Live Business & CMS KPIs -->
     <div class="stats-row">
-      <div class="stat-box"><span>Gallery Photos</span><strong id="statPhotos">0</strong></div>
-      <div class="stat-box"><span>Published Reviews</span><strong id="statFeedback">0</strong></div>
-      <div class="stat-box"><span>School Enquiries</span><strong id="statEnquiries">0</strong></div>
+      <div class="stat-box"><span>Sales Booked</span><strong id="kpiSales">₹0</strong><small id="kpiDeals">0 deals</small></div>
+      <div class="stat-box"><span>Collected</span><strong id="kpiCollected">₹0</strong><small id="kpiPending">Pending: ₹0</small></div>
+      <div class="stat-box expense"><span>Total Expenses</span><strong id="kpiExpense">₹0</strong><small>All operational costs</small></div>
+      <div class="stat-box profit" id="kpiProfitBox"><span>Net Cash Profit</span><strong id="kpiProfit">₹0</strong><small>Collected − Expense</small></div>
+      <div class="stat-box"><span>Active Staff</span><strong id="kpiStaff">0</strong><small id="kpiPayroll">Payroll: ₹0/mo</small></div>
+      <div class="stat-box"><span>Ops &amp; Enquiries</span><strong id="kpiOpsEnq">0 / 0</strong><small id="kpiCmsMeta">0 photos • 0 reviews</small></div>
     </div>
 
     <div class="class-tabs" style="margin-bottom:18px;">
-      <button class="ctab active" data-atab="gallery">Gallery Photos (Multi-Upload)</button>
-      <button class="ctab" data-atab="feedback">Feedback &amp; Reviews</button>
-      <button class="ctab" data-atab="enquiries">School Enquiries</button>
+      <button class="ctab active" data-atab="overview">Overview &amp; P&amp;L</button>
+      <button class="ctab" data-atab="expenses">Expenses &amp; Bills</button>
+      <button class="ctab" data-atab="sales">Sales &amp; Payments</button>
+      <button class="ctab" data-atab="operations">Lab Management</button>
+      <button class="ctab" data-atab="employees">Employees &amp; Payroll</button>
+      <button class="ctab" data-atab="gallery">Gallery Photos</button>
+      <button class="ctab" data-atab="feedback">Feedback</button>
+      <button class="ctab" data-atab="enquiries">Enquiries Inbox</button>
     </div>
 
-    <!-- TAB 1: GALLERY MANAGER -->
-    <section id="atab-gallery">
+    <!-- TAB 0: OVERVIEW & P&L -->
+    <section id="atab-overview">
+      <div class="ov-grid">
+        <div class="panel-card">
+          <div class="toolbar-inline" style="margin-bottom:12px;">
+            <h3>Expense Breakdown by Category</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="exportExpensesTopBtn">Export Expenses CSV</button>
+          </div>
+          <div id="ovExpenseBars"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar-inline" style="margin-bottom:12px;">
+            <h3>Pending School Payments</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="exportSalesTopBtn">Export Sales CSV</button>
+          </div>
+          <div id="ovPendingSales"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="margin-bottom:10px;">Recent Expenses</h3>
+        <div id="ovRecentExpenses"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: EXPENSES (BIGGEST TRACKER) -->
+    <section id="atab-expenses" class="hidden">
+      <div class="panel-card">
+        <h3 style="margin-bottom:12px;">Log New Business Expense</h3>
+        <form id="expenseForm">
+          <div class="form-4">
+            <div class="field">
+              <label for="expDate">Date *</label>
+              <input id="expDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="expCat">Category *</label>
+              <select id="expCat">
+                <option value="Components &amp; Kits Purchase">Components &amp; Kits Purchase</option>
+                <option value="Employee Salary">Employee Salary</option>
+                <option value="Travel &amp; Fuel">Travel &amp; Fuel</option>
+                <option value="Lab Tools &amp; Setup">Lab Tools &amp; Setup</option>
+                <option value="Marketing &amp; Printing">Marketing &amp; Printing</option>
+                <option value="Courier &amp; Freight">Courier &amp; Freight</option>
+                <option value="Office &amp; Rent">Office &amp; Rent</option>
+                <option value="Misc / Other">Misc / Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="expAmount">Amount (₹) *</label>
+              <input id="expAmount" type="number" min="1" step="1" required placeholder="e.g. 4500" />
+            </div>
+            <div class="field">
+              <label for="expMode">Payment Mode</label>
+              <select id="expMode">
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-3">
+            <div class="field">
+              <label for="expTitle">Description / Item *</label>
+              <input id="expTitle" required placeholder="e.g. 50 Arduino UNO + HC-SR04 batch" />
+            </div>
+            <div class="field">
+              <label for="expVendor">Vendor / Paid To</label>
+              <input id="expVendor" placeholder="e.g. Robu / Nehru Place / Staff Name" />
+            </div>
+            <div class="field">
+              <label for="expPaidBy">Paid By</label>
+              <input id="expPaidBy" value="Scientific Solution" placeholder="e.g. Yash / Scientific Solution" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal">Add Expense</button>
+          <div id="expMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel-card" style="overflow-x:auto;">
+        <div class="toolbar-inline">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <h3>Expense Ledger</h3>
+            <span class="pill due" id="expFilteredTotal">Total: ₹0</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="expSearch" placeholder="Search item or vendor..." />
+            <input id="expMonthFilter" type="month" />
+            <select id="expCatFilter">
+              <option value="All">All Categories</option>
+              <option value="Components &amp; Kits Purchase">Components &amp; Kits Purchase</option>
+              <option value="Employee Salary">Employee Salary</option>
+              <option value="Travel &amp; Fuel">Travel &amp; Fuel</option>
+              <option value="Lab Tools &amp; Setup">Lab Tools &amp; Setup</option>
+              <option value="Marketing &amp; Printing">Marketing &amp; Printing</option>
+              <option value="Courier &amp; Freight">Courier &amp; Freight</option>
+              <option value="Office &amp; Rent">Office &amp; Rent</option>
+              <option value="Misc / Other">Misc / Other</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="exportExpensesBtn">Export CSV</button>
+          </div>
+        </div>
+        <table class="enq-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Vendor / Paid To</th>
+              <th>Mode / Paid By</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminExpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: SALES & SCHOOL DEALS -->
+    <section id="atab-sales" class="hidden">
+      <div class="panel-card">
+        <h3 style="margin-bottom:12px;">Add School Sale / Lab Proposal Deal</h3>
+        <form id="salesForm">
+          <div class="form-4">
+            <div class="field">
+              <label for="salSchool">School / Client Name *</label>
+              <input id="salSchool" required placeholder="e.g. Guru Harkrishan Public School" />
+            </div>
+            <div class="field">
+              <label for="salCity">City</label>
+              <input id="salCity" placeholder="e.g. Karnal" />
+            </div>
+            <div class="field">
+              <label for="salPerson">Contact Person</label>
+              <input id="salPerson" placeholder="e.g. Principal / Director" />
+            </div>
+            <div class="field">
+              <label for="salPhone">Phone / WhatsApp</label>
+              <input id="salPhone" placeholder="10-digit mobile" />
+            </div>
+          </div>
+          <div class="form-4">
+            <div class="field">
+              <label for="salPkg">Package / Scope</label>
+              <select id="salPkg">
+                <option value="Complete Class 1-12 Lab">Complete Class 1-12 Lab</option>
+                <option value="Foundation Lab (1-4)">Foundation Lab (1-4)</option>
+                <option value="Explorer Lab (5-8)">Explorer Lab (5-8)</option>
+                <option value="Builder Lab (9-12)">Builder Lab (9-12)</option>
+                <option value="50 Club Setup">50 Club Setup</option>
+                <option value="Kits Supply">Kits Supply</option>
+                <option value="School Workshop">School Workshop</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="salKits">Kits Qty</label>
+              <input id="salKits" type="number" min="0" placeholder="e.g. 30" />
+            </div>
+            <div class="field">
+              <label for="salTotal">Total Deal Amount (₹) *</label>
+              <input id="salTotal" type="number" min="0" required placeholder="e.g. 150000" />
+            </div>
+            <div class="field">
+              <label for="salRecv">Advance / Received (₹)</label>
+              <input id="salRecv" type="number" min="0" value="0" placeholder="e.g. 50000" />
+            </div>
+          </div>
+          <div class="form-3">
+            <div class="field">
+              <label for="salStage">Deal Stage</label>
+              <select id="salStage">
+                <option value="Lead">Lead</option>
+                <option value="Quotation Sent">Quotation Sent</option>
+                <option value="Demo Done">Demo Done</option>
+                <option value="Deal Won">Deal Won</option>
+                <option value="Payment Pending">Payment Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="salDate">Deal Date</label>
+              <input id="salDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="salNotes">Notes / Terms</label>
+              <input id="salNotes" placeholder="Payment terms, demo date, etc." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal">Save Sales Deal</button>
+          <div id="salMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel-card" style="overflow-x:auto;">
+        <div class="toolbar-inline">
+          <h3>Sales Pipeline &amp; Payment Tracker</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="exportSalesBtn">Export Sales CSV</button>
+        </div>
+        <table class="enq-table">
+          <thead>
+            <tr>
+              <th>School &amp; City</th>
+              <th>Contact</th>
+              <th>Package / Kits</th>
+              <th>Total / Paid / Due</th>
+              <th>Stage</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminSalBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAB OPERATIONS & MANAGEMENT -->
+    <section id="atab-operations" class="hidden">
+      <div class="panel-card">
+        <h3 style="margin-bottom:12px;">Add Lab Setup / Kit Dispatch / Operations Task</h3>
+        <form id="opsForm">
+          <div class="form-3">
+            <div class="field">
+              <label for="opsSchool">School / Lab Name *</label>
+              <input id="opsSchool" required placeholder="e.g. DPS Karnal" />
+            </div>
+            <div class="field">
+              <label for="opsTitle">Operation / Task Title *</label>
+              <input id="opsTitle" required placeholder="e.g. Foundation & Explorer Lab Installation" />
+            </div>
+            <div class="field">
+              <label for="opsAssigned">Assigned Trainer / Staff</label>
+              <input id="opsAssigned" placeholder="e.g. Rahul Verma" />
+            </div>
+          </div>
+          <div class="form-3">
+            <div class="field">
+              <label for="opsItems">Kits / Inventory Checklist</label>
+              <input id="opsItems" placeholder="e.g. 30 Explorer Kits + 2 Soldering Stations" />
+            </div>
+            <div class="field">
+              <label for="opsDate">Target / Delivery Date</label>
+              <input id="opsDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="opsStage">Stage</label>
+              <select id="opsStage">
+                <option value="Planned">Planned</option>
+                <option value="Kits Packing">Kits Packing</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="On-Site Setup">On-Site Setup</option>
+                <option value="Live &amp; Handover">Live &amp; Handover</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="opsNotes">Setup Notes / Pending Items</label>
+            <input id="opsNotes" placeholder="e.g. Wiring tables, Help Books printed, fire extinguisher packed..." />
+          </div>
+          <button type="submit" class="btn btn-teal">Add Operations Task</button>
+          <div id="opsMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel-card" style="overflow-x:auto;">
+        <h3 style="margin-bottom:12px;">Lab Setups &amp; Inventory Tasks</h3>
+        <table class="enq-table">
+          <thead>
+            <tr>
+              <th>School / Lab</th>
+              <th>Task &amp; Checklist</th>
+              <th>Assigned To</th>
+              <th>Target Date</th>
+              <th>Stage</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminOpsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: EMPLOYEES & PAYROLL -->
+    <section id="atab-employees" class="hidden">
+      <div class="panel-card">
+        <h3 style="margin-bottom:12px;">Add Employee / Robotics Trainer</h3>
+        <form id="empForm">
+          <div class="form-4">
+            <div class="field">
+              <label for="empName">Full Name *</label>
+              <input id="empName" required placeholder="e.g. Aman Singh" />
+            </div>
+            <div class="field">
+              <label for="empRole">Role</label>
+              <select id="empRole">
+                <option value="Robotics Trainer">Robotics Trainer</option>
+                <option value="Sales Executive">Sales Executive</option>
+                <option value="Lab Technician">Lab Technician</option>
+                <option value="Operations Manager">Operations Manager</option>
+                <option value="Content &amp; Curriculum">Content &amp; Curriculum</option>
+                <option value="Helper / Support">Helper / Support</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="empPhone">Phone Number</label>
+              <input id="empPhone" placeholder="10-digit mobile" />
+            </div>
+            <div class="field">
+              <label for="empSalary">Monthly Salary (₹)</label>
+              <input id="empSalary" type="number" min="0" placeholder="e.g. 18000" />
+            </div>
+          </div>
+          <div class="form-3">
+            <div class="field">
+              <label for="empLoc">Assigned School / City</label>
+              <input id="empLoc" placeholder="e.g. Karnal / Panipat Cluster" />
+            </div>
+            <div class="field">
+              <label for="empJoin">Joining Date</label>
+              <input id="empJoin" type="date" />
+            </div>
+            <div class="field">
+              <label for="empNotes">Notes</label>
+              <input id="empNotes" placeholder="Bank/UPI or skill notes..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal">Add Employee</button>
+          <div id="empMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel-card" style="overflow-x:auto;">
+        <h3 style="margin-bottom:12px;">Team Directory &amp; Salary Payout</h3>
+        <table class="enq-table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Role &amp; Location</th>
+              <th>Phone</th>
+              <th>Monthly Salary</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminEmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: GALLERY MANAGER -->
+    <section id="atab-gallery" class="hidden">
       <div class="panel-card">
         <h3 style="margin-bottom:10px;">Upload Multiple Student &amp; School Lab Photos</h3>
         <form id="uploadForm">
@@ -128,7 +507,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: CUSTOM FEEDBACK -->
+    <!-- TAB 6: CUSTOM FEEDBACK -->
     <section id="atab-feedback" class="hidden">
       <div class="panel-card">
         <h3 style="margin-bottom:10px;">Add Custom School / Educator Feedback</h3>
@@ -170,7 +549,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: ENQUIRIES -->
+    <!-- TAB 7: ENQUIRIES -->
     <section id="atab-enquiries" class="hidden">
       <div class="panel-card" style="overflow-x:auto;">
         <h3 style="margin-bottom:12px;">School Enquiries Inbox</h3>
@@ -192,5 +571,6 @@
   </main>
 
   <script src="/admin.js"></script>
+  <script src="/admin-business.js"></script>
 </body>
 </html>

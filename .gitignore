@@ -7,4 +7,7 @@ data/sales.json
 data/operations.json
 data/employees.json
 data/expenses.json
+data/integrations.json
+uploads/bills/
+uploads/receipts/
 

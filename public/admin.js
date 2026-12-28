@@ -35,25 +35,54 @@ function showDash() {
 }
 
 // ==================== AUTH ====================
+window.__ADMIN_JS_READY__ = true;
+
 $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  $('loginErr').innerHTML = '';
-  const res = await fetch('/api/admin/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      username: $('loginUser').value.trim(),
-      password: $('loginPass').value,
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    $('loginErr').innerHTML = `<div class="form-msg err">${esc(data.error || 'Login failed')}</div>`;
+  const errBox = $('loginErr');
+  const btn = $('loginBtn');
+  errBox.innerHTML = '';
+
+  if (window.location.protocol === 'file:') {
+    errBox.innerHTML = '<div class="form-msg err">Admin panel file:// par open hai — Node server se open karein: <a href="http://localhost:3005/admin" style="color:inherit;text-decoration:underline;font-weight:700;">http://localhost:3005/admin</a></div>';
     return;
   }
-  authToken = data.token;
-  sessionStorage.setItem('stem_admin_token', authToken);
-  showDash();
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+  }
+
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: $('loginUser').value.trim(),
+        password: $('loginPass').value,
+      }),
+    });
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) {
+      errBox.innerHTML = '<div class="form-msg err">Backend API (/api/admin/login) nahi mila. Live Server / static site ki jagah Node server URL open karein: <strong>http://localhost:3005/admin</strong></div>';
+      return;
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      errBox.innerHTML = `<div class="form-msg err">${esc(data.error || 'Login failed')}</div>`;
+      return;
+    }
+    authToken = data.token;
+    sessionStorage.setItem('stem_admin_token', authToken);
+    showDash();
+  } catch (err) {
+    errBox.innerHTML = `<div class="form-msg err">Server se connect nahi ho paya (${esc(err.message)}). Check karein server port 3005 par chal raha hai.</div>`;
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+    }
+  }
 });
 
 $('logoutBtn').addEventListener('click', async () => {
@@ -64,7 +93,7 @@ $('logoutBtn').addEventListener('click', async () => {
 });
 
 // ==================== TABS ====================
-const ALL_TABS = ['overview', 'expenses', 'sales', 'operations', 'employees', 'gallery', 'feedback', 'enquiries'];
+const ALL_TABS = ['overview', 'expenses', 'sales', 'operations', 'employees', 'gallery', 'feedback', 'enquiries', 'googlesync'];
 document.querySelectorAll('[data-atab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.atab;
@@ -135,7 +164,8 @@ $('uploadForm').addEventListener('submit', async (e) => {
     if (!res.ok) {
       $('uploadMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Upload failed')}</div>`;
     } else {
-      $('uploadMsg').innerHTML = `<div class="form-msg ok">${data.uploaded} photo(s) uploaded and live on the website gallery!</div>`;
+      const syncNote = data.driveSyncedCount ? ` (${data.driveSyncedCount} synced to Google Drive & Sheet)` : '';
+      $('uploadMsg').innerHTML = `<div class="form-msg ok">${data.uploaded} photo(s) uploaded to gallery!${esc(syncNote)}</div>`;
       $('uploadForm').reset();
       $('uploadPreview').innerHTML = '';
       loadAdminGallery();
@@ -171,6 +201,7 @@ async function loadAdminGallery() {
           <input class="g-title" value="${esc(i.title)}" placeholder="Photo title" />
           <input class="g-school" value="${esc(i.school || '')}" placeholder="School / lab label" />
           <select class="g-cat">${cats.map((c) => `<option value="${esc(c)}" ${c === i.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          ${i.driveUrl ? `<a href="${esc(i.driveUrl)}" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--teal);font-weight:700;">View in Google Drive &rarr;</a>` : ''}
           <div class="row-btns">
             <button type="button" class="btn btn-teal btn-sm" style="flex:1;" data-save-gal="${esc(i.id)}">Save</button>
             <button type="button" class="btn btn-danger btn-sm" data-del-gal="${esc(i.id)}">Delete</button>

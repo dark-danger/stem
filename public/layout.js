@@ -66,6 +66,8 @@
         </div>
         <div>
           Call / WhatsApp: <strong>9211067540 / 9466745403</strong> &nbsp;&bull;&nbsp;
+          <a href="mailto:contact@stemstatics.com">contact@stemstatics.com</a> &bull;
+          <a href="mailto:support@stemstatics.com">support@stemstatics.com</a> &nbsp;&bull;&nbsp;
           <a class="admin-link" href="/admin">Admin Panel</a>
         </div>
       </div>

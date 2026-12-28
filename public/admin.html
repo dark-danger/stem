@@ -69,16 +69,16 @@
   <section id="loginView" class="login-card">
     <h2 style="margin-bottom:6px;">STEM Statics Admin Login</h2>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Manage Sales, Lab Operations, Employees, Expenses, Gallery Photos &amp; Enquiries.</p>
-    <form id="loginForm">
+    <form id="loginForm" onsubmit="return false;" autocomplete="on">
       <div class="field">
         <label for="loginUser">Username</label>
-        <input id="loginUser" value="admin" required />
+        <input id="loginUser" name="username" value="admin" autocomplete="username" required />
       </div>
       <div class="field">
         <label for="loginPass">Password</label>
-        <input id="loginPass" type="password" placeholder="Enter admin password" required />
+        <input id="loginPass" name="password" type="password" placeholder="Enter admin password" autocomplete="current-password" required />
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%;">Sign In</button>
       <div id="loginErr"></div>
     </form>
   </section>
@@ -104,6 +104,7 @@
       <button class="ctab" data-atab="gallery">Gallery Photos</button>
       <button class="ctab" data-atab="feedback">Feedback</button>
       <button class="ctab" data-atab="enquiries">Enquiries Inbox</button>
+      <button class="ctab club" data-atab="googlesync">Google Sheet &amp; Drive</button>
     </div>
 
     <!-- TAB 0: OVERVIEW & P&L -->
@@ -183,7 +184,12 @@
               <input id="expPaidBy" value="Scientific Solution" placeholder="e.g. Yash / Scientific Solution" />
             </div>
           </div>
-          <button type="submit" class="btn btn-teal">Add Expense</button>
+          <div class="field">
+            <label for="expBillPhoto">Upload Bill / Receipt Photo or PDF (Auto-syncs to Google Drive &amp; Sheet)</label>
+            <input id="expBillPhoto" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" />
+            <div class="thumb-strip" id="expBillPreview"></div>
+          </div>
+          <button type="submit" class="btn btn-teal" id="expSubmitBtn">Add Expense</button>
           <div id="expMsg"></div>
         </form>
       </div>
@@ -219,6 +225,7 @@
               <th>Description</th>
               <th>Vendor / Paid To</th>
               <th>Mode / Paid By</th>
+              <th>Bill / Drive</th>
               <th>Amount</th>
               <th>Action</th>
             </tr>
@@ -298,7 +305,11 @@
               <input id="salNotes" placeholder="Payment terms, demo date, etc." />
             </div>
           </div>
-          <button type="submit" class="btn btn-teal">Save Sales Deal</button>
+          <div class="field">
+            <label for="salReceiptPhoto">Payment Screenshot / Invoice / Proposal Photo (Auto-syncs to Google Drive)</label>
+            <input id="salReceiptPhoto" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/*,application/pdf" />
+          </div>
+          <button type="submit" class="btn btn-teal" id="salSubmitBtn">Save Sales Deal</button>
           <div id="salMsg"></div>
         </form>
       </div>
@@ -315,6 +326,7 @@
               <th>Contact</th>
               <th>Package / Kits</th>
               <th>Total / Paid / Due</th>
+              <th>Proof / Drive</th>
               <th>Stage</th>
               <th>Actions</th>
             </tr>
@@ -568,9 +580,63 @@
         </table>
       </div>
     </section>
+
+    <!-- TAB 8: GOOGLE SHEET & DRIVE SYNC -->
+    <section id="atab-googlesync" class="hidden">
+      <div class="panel-card">
+        <div class="toolbar-inline">
+          <div>
+            <h3>Google Sheet &amp; Google Drive Auto-Sync</h3>
+            <p style="font-size:13px;color:var(--muted);">Automatically saves every Expense, Bill Photo, Sales Payment Proof, Gallery Photo, Employee &amp; Enquiry into your Google Sheet and Drive folder.</p>
+          </div>
+          <span class="pill" id="gsStatusBadge">Checking...</span>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+          <a class="btn btn-outline btn-sm" id="gsSheetLink" href="https://docs.google.com/spreadsheets/d/19CvC_ZHYGgEu1vRv_j28BAIcQcMKXEM66VysGr35iOE/edit" target="_blank" rel="noopener">Open Linked Google Sheet &rarr;</a>
+          <a class="btn btn-outline btn-sm" id="gsDriveLink" href="https://drive.google.com/drive/folders/1w_7Wg62kmpL7kgEEGe539TD82geAT6-7" target="_blank" rel="noopener">Open Linked Google Drive Folder &rarr;</a>
+        </div>
+
+        <form id="gsForm">
+          <div class="form-2">
+            <div class="field">
+              <label for="gsSheetId">Google Sheet ID</label>
+              <input id="gsSheetId" required />
+            </div>
+            <div class="field">
+              <label for="gsDriveId">Google Drive Folder ID</label>
+              <input id="gsDriveId" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="gsScriptUrl">Google Apps Script Web App URL (paste once from Deploy &rarr; Web App)</label>
+            <input id="gsScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-teal">Save &amp; Test Connection</button>
+            <button type="button" class="btn btn-primary" id="gsSyncAllBtn">Push All Existing Data to Sheet Now</button>
+          </div>
+          <div id="gsMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel-card">
+        <div class="toolbar-inline" style="margin-bottom:8px;">
+          <h3>1-Time Setup (60 Seconds — Zero API Billing)</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="gsCopyCodeBtn">Copy Apps Script Code</button>
+        </div>
+        <ol style="font-size:13px;color:var(--muted);padding-left:18px;line-height:1.7;margin-bottom:12px;">
+          <li>Open your Google Sheet above &rarr; click <strong>Extensions &rarr; Apps Script</strong>.</li>
+          <li>Delete existing code and paste the script below (already pre-configured with your Sheet &amp; Drive IDs).</li>
+          <li>Click <strong>Deploy &rarr; New deployment &rarr; Web app</strong>, set <strong>Who has access: Anyone</strong>, and Authorize.</li>
+          <li>Copy the <strong>Web app URL</strong>, paste it in the box above, and click <strong>Save &amp; Test Connection</strong>.</li>
+        </ol>
+        <textarea id="gsCodeBox" rows="10" readonly style="width:100%;font-family:monospace;font-size:12px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#faf9f6;"></textarea>
+      </div>
+    </section>
   </main>
 
-  <script src="/admin.js"></script>
-  <script src="/admin-business.js"></script>
+  <script src="./admin.js?v=2"></script>
+  <script src="./admin-business.js?v=2"></script>
 </body>
 </html>

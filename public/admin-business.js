@@ -95,33 +95,58 @@ async function loadAdminOverview() {
   }
 }
 
-// ==================== 2. EXPENSES & BILLS ====================
+// ==================== 2. EXPENSES & BILLS (WITH BILL PHOTO UPLOAD) ====================
+$('expBillPhoto').addEventListener('change', () => {
+  const wrap = $('expBillPreview');
+  wrap.innerHTML = '';
+  const f = $('expBillPhoto').files?.[0];
+  if (!f) return;
+  if (f.type.startsWith('image/')) {
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(f);
+    wrap.appendChild(img);
+  } else {
+    wrap.innerHTML = `<span class="pill">${esc(f.name)}</span>`;
+  }
+});
+
 $('expenseForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('expMsg').innerHTML = '';
-  const res = await apiFetch('/api/admin/expenses', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      date: $('expDate').value,
-      category: $('expCat').value,
-      amount: Number($('expAmount').value),
-      paymentMode: $('expMode').value,
-      title: $('expTitle').value.trim(),
-      vendorOrPerson: $('expVendor').value.trim(),
-      paidBy: $('expPaidBy').value.trim(),
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    $('expMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Failed')}</div>`;
-  } else {
-    $('expMsg').innerHTML = `<div class="form-msg ok">Expense ${fmtINR(data.item.amount)} saved!</div>`;
-    $('expTitle').value = '';
-    $('expAmount').value = '';
-    $('expVendor').value = '';
-    await loadAdminExpenses();
-    loadAdminOverview();
+  const btn = $('expSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const fd = new FormData();
+  fd.append('date', $('expDate').value);
+  fd.append('category', $('expCat').value);
+  fd.append('amount', $('expAmount').value);
+  fd.append('paymentMode', $('expMode').value);
+  fd.append('title', $('expTitle').value.trim());
+  fd.append('vendorOrPerson', $('expVendor').value.trim());
+  fd.append('paidBy', $('expPaidBy').value.trim());
+  const file = $('expBillPhoto').files?.[0];
+  if (file) fd.append('billPhoto', file);
+
+  try {
+    const res = await apiFetch('/api/admin/expenses', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) {
+      $('expMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Failed')}</div>`;
+    } else {
+      const gMsg = data.googleSync?.synced ? ' + Synced to Google Sheet/Drive!' : '';
+      $('expMsg').innerHTML = `<div class="form-msg ok">Expense ${fmtINR(data.item.amount)} saved!${esc(gMsg)}</div>`;
+      $('expTitle').value = '';
+      $('expAmount').value = '';
+      $('expVendor').value = '';
+      $('expBillPhoto').value = '';
+      $('expBillPreview').innerHTML = '';
+      await loadAdminExpenses();
+      loadAdminOverview();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Add Expense';
   }
 });
 
@@ -150,23 +175,28 @@ function renderExpensesTable() {
 
   const tbody = $('adminExpBody');
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No expense entries match filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">No expense entries match filter.</td></tr>';
     return;
   }
 
   tbody.innerHTML = filtered
-    .map(
-      (x) => `
+    .map((x) => {
+      const links = [
+        x.billUrl ? `<a class="btn btn-outline btn-sm" href="${esc(x.billUrl)}" target="_blank" rel="noopener">View Bill</a>` : '',
+        x.driveUrl ? `<a class="btn btn-teal btn-sm" href="${esc(x.driveUrl)}" target="_blank" rel="noopener">Drive</a>` : '',
+      ].filter(Boolean).join(' ');
+      return `
       <tr>
         <td>${esc(x.date)}</td>
         <td><span class="pill">${esc(x.category)}</span></td>
         <td><strong>${esc(x.title)}</strong></td>
         <td>${esc(x.vendorOrPerson || '-')}</td>
         <td>${esc(x.paymentMode)}<br/><span style="color:var(--muted);font-size:11.5px;">By: ${esc(x.paidBy)}</span></td>
+        <td>${links || '<span style="color:var(--muted);font-size:12px;">No bill</span>'}</td>
         <td><strong style="color:#dc2626;">${fmtINR(x.amount)}</strong></td>
         <td><button type="button" class="btn btn-danger btn-sm" data-del-exp="${esc(x.id)}">Delete</button></td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join('');
 
   tbody.querySelectorAll('[data-del-exp]').forEach((btn) => {
@@ -194,36 +224,45 @@ function exportExpensesCsv() {
 $('exportExpensesBtn').addEventListener('click', exportExpensesCsv);
 $('exportExpensesTopBtn').addEventListener('click', exportExpensesCsv);
 
-// ==================== 3. SALES & PAYMENTS ====================
+// ==================== 3. SALES & PAYMENTS (WITH PROOF UPLOAD) ====================
 $('salesForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('salMsg').innerHTML = '';
-  const res = await apiFetch('/api/admin/sales', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      schoolName: $('salSchool').value.trim(),
-      city: $('salCity').value.trim(),
-      contactPerson: $('salPerson').value.trim(),
-      phone: $('salPhone').value.trim(),
-      packageType: $('salPkg').value,
-      kitsCount: Number($('salKits').value) || 0,
-      totalAmount: Number($('salTotal').value) || 0,
-      receivedAmount: Number($('salRecv').value) || 0,
-      stage: $('salStage').value,
-      dealDate: $('salDate').value,
-      notes: $('salNotes').value.trim(),
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    $('salMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Failed')}</div>`;
-  } else {
-    $('salMsg').innerHTML = `<div class="form-msg ok">Sales deal saved for ${esc(data.item.schoolName)}!</div>`;
-    $('salesForm').reset();
-    $('salDate').value = new Date().toISOString().slice(0, 10);
-    await loadAdminSales();
-    loadAdminOverview();
+  const btn = $('salSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const fd = new FormData();
+  fd.append('schoolName', $('salSchool').value.trim());
+  fd.append('city', $('salCity').value.trim());
+  fd.append('contactPerson', $('salPerson').value.trim());
+  fd.append('phone', $('salPhone').value.trim());
+  fd.append('packageType', $('salPkg').value);
+  fd.append('kitsCount', $('salKits').value || '0');
+  fd.append('totalAmount', $('salTotal').value || '0');
+  fd.append('receivedAmount', $('salRecv').value || '0');
+  fd.append('stage', $('salStage').value);
+  fd.append('dealDate', $('salDate').value);
+  fd.append('notes', $('salNotes').value.trim());
+  const file = $('salReceiptPhoto').files?.[0];
+  if (file) fd.append('receiptPhoto', file);
+
+  try {
+    const res = await apiFetch('/api/admin/sales', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) {
+      $('salMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Failed')}</div>`;
+    } else {
+      const gMsg = data.googleSync?.synced ? ' + Synced to Google Sheet/Drive!' : '';
+      $('salMsg').innerHTML = `<div class="form-msg ok">Sales deal saved for ${esc(data.item.schoolName)}!${esc(gMsg)}</div>`;
+      $('salesForm').reset();
+      $('salDate').value = new Date().toISOString().slice(0, 10);
+      await loadAdminSales();
+      loadAdminOverview();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save Sales Deal';
   }
 });
 
@@ -235,7 +274,7 @@ async function loadAdminSales() {
 
   const tbody = $('adminSalBody');
   if (!cachedSales.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">No sales deals recorded yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No sales deals recorded yet.</td></tr>';
     return;
   }
 
@@ -243,6 +282,10 @@ async function loadAdminSales() {
   tbody.innerHTML = cachedSales
     .map((s) => {
       const waDigits = String(s.phone || '').replace(/\D/g, '').slice(-10);
+      const proofLinks = [
+        s.receiptUrl ? `<a class="btn btn-outline btn-sm" href="${esc(s.receiptUrl)}" target="_blank" rel="noopener">View Proof</a>` : '',
+        s.driveUrl ? `<a class="btn btn-teal btn-sm" href="${esc(s.driveUrl)}" target="_blank" rel="noopener">Drive</a>` : '',
+      ].filter(Boolean).join(' ');
       return `
       <tr>
         <td><strong>${esc(s.schoolName)}</strong><br/><span style="color:var(--muted);">${esc(s.city)} • ${esc(s.dealDate)}</span></td>
@@ -253,6 +296,7 @@ async function loadAdminSales() {
           <span class="pill ok">Paid: ${fmtINR(s.receivedAmount)}</span>
           <span class="pill ${s.balanceDue > 0 ? 'due' : 'ok'}">Due: ${fmtINR(s.balanceDue)}</span>
         </td>
+        <td>${proofLinks || '<span style="color:var(--muted);font-size:12px;">No proof</span>'}</td>
         <td>
           <select data-sal-stage="${esc(s.id)}" style="padding:5px;border:1px solid #cbd5e1;border-radius:6px;">
             ${stages.map((st) => `<option value="${esc(st)}" ${st === s.stage ? 'selected' : ''}>${esc(st)}</option>`).join('')}
@@ -505,10 +549,92 @@ async function loadAdminEmployees() {
   });
 }
 
+// ==================== 6. GOOGLE SHEET & DRIVE SYNC ====================
+async function loadGoogleSyncSettings() {
+  const res = await apiFetch('/api/admin/google-sync');
+  if (res.ok) {
+    const cfg = await res.json();
+    $('gsSheetId').value = cfg.sheetId || '';
+    $('gsDriveId').value = cfg.driveFolderId || '';
+    $('gsScriptUrl').value = cfg.appsScriptUrl || '';
+    $('gsSheetLink').href = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.sheetId)}/edit`;
+    $('gsDriveLink').href = `https://drive.google.com/drive/folders/${encodeURIComponent(cfg.driveFolderId)}`;
+    const badge = $('gsStatusBadge');
+    if (cfg.appsScriptUrl) {
+      badge.className = 'pill ok';
+      badge.textContent = cfg.lastSyncError ? `Warning: ${cfg.lastSyncError}` : 'Auto-Sync Active';
+    } else {
+      badge.className = 'pill due';
+      badge.textContent = 'Web App URL Not Set';
+    }
+  }
+  const sRes = await apiFetch('/api/admin/google-script');
+  if (sRes.ok) {
+    const sData = await sRes.json();
+    $('gsCodeBox').value = sData.code || '';
+  }
+}
+
+$('gsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('gsMsg').innerHTML = '';
+  const res = await apiFetch('/api/admin/google-sync', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      sheetId: $('gsSheetId').value.trim(),
+      driveFolderId: $('gsDriveId').value.trim(),
+      appsScriptUrl: $('gsScriptUrl').value.trim(),
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    $('gsMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Failed to save')}</div>`;
+  } else if (data.ping?.synced) {
+    $('gsMsg').innerHTML = '<div class="form-msg ok">Connected! Google Sheet &amp; Drive folder verified.</div>';
+  } else if (data.ping?.error) {
+    $('gsMsg').innerHTML = `<div class="form-msg err">Saved, but connection check returned: ${esc(data.ping.error)}</div>`;
+  } else {
+    $('gsMsg').innerHTML = '<div class="form-msg ok">Saved settings! Paste Apps Script URL to activate live sync.</div>';
+  }
+  loadGoogleSyncSettings();
+});
+
+$('gsSyncAllBtn').addEventListener('click', async () => {
+  $('gsMsg').innerHTML = '';
+  const btn = $('gsSyncAllBtn');
+  btn.disabled = true;
+  btn.textContent = 'Syncing all records...';
+  try {
+    const res = await apiFetch('/api/admin/google-sync/all', { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) {
+      $('gsMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Sync failed')}</div>`;
+    } else {
+      $('gsMsg').innerHTML = `<div class="form-msg ok">Sync finished! Synced: ${data.synced}, Failed: ${data.failed}</div>`;
+      loadAllAdmin();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Push All Existing Data to Sheet Now';
+  }
+});
+
+$('gsCopyCodeBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('gsCodeBox').value);
+    $('gsCopyCodeBtn').textContent = 'Copied!';
+    setTimeout(() => ($('gsCopyCodeBtn').textContent = 'Copy Apps Script Code'), 1500);
+  } catch {
+    $('gsCodeBox').select();
+  }
+});
+
 window.loadBusinessModules = function () {
   loadAdminOverview();
   loadAdminExpenses();
   loadAdminSales();
   loadAdminOperations();
   loadAdminEmployees();
+  loadGoogleSyncSettings();
 };

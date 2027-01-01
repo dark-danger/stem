@@ -3,8 +3,8 @@
 
   const navItems = [
     { num: '01', key: 'home', label: 'Story', href: '/' },
-    { num: '02', key: 'about', label: 'How We Work', href: '/about' },
-    { num: '03', key: 'kits', label: 'Kits & BOM', href: '/kits' },
+    { num: '02', key: 'projects', label: '384+ Projects', href: '/projects' },
+    { num: '03', key: 'about', label: 'How We Work', href: '/about' },
     { num: '04', key: 'gallery', label: 'Gallery', href: '/gallery' },
     { num: '05', key: 'blog', label: 'Blog & Workshops', href: '/blog' },
     { num: '06', key: 'topics', label: '50 Topic Hubs', href: '/topics' },
@@ -55,7 +55,6 @@
         <div><strong>Scientific Solution</strong> &bull; Pan India</div>
         <div><a href="tel:+919211067540">9211067540</a> / <a href="tel:+919466745403">9466745403</a></div>
         <div><a href="mailto:contact@stemstatics.com">contact@stemstatics.com</a> &bull; <a href="mailto:support@stemstatics.com">support@stemstatics.com</a></div>
-        <div style="margin-top:6px;"><a href="/admin" style="font-weight:600;color:#0a0a0a;">Admin Portal &rarr;</a></div>
       </div>
     `;
     document.body.appendChild(drawerBackdrop);
@@ -87,15 +86,14 @@
         </div>
         <div class="ed-footer-links">
           <a href="/">Story</a>
+          <a href="/projects"><strong>384+ Projects</strong></a>
           <a href="/about">How We Work</a>
-          <a href="/kits">Kits &amp; BOM</a>
           <a href="/gallery">Gallery</a>
           <a href="/blog">Blog</a>
           <a href="/topics">50 Topic Hubs</a>
           <a href="/feedback">Feedback</a>
           <a href="/contact">Contact</a>
           <a href="/brochure">Brochure</a>
-          <a href="/admin"><strong>Admin Panel</strong></a>
         </div>
       </div>
     `;
@@ -109,7 +107,7 @@
     dock.innerHTML = `
       <a href="/" class="${page === 'home' ? 'active' : ''}">Story</a>
       <a href="/about" class="${page === 'about' ? 'active' : ''}">Labs</a>
-      <a href="/kits" class="${page === 'kits' ? 'active' : ''}">Kits &amp; BOM</a>
+      <a href="/projects" class="${page === 'projects' ? 'active' : ''}">384 Projects</a>
       <a href="/gallery" class="${page === 'gallery' ? 'active' : ''}">Gallery</a>
       <a href="/contact" class="dock-cta ${page === 'contact' ? 'active' : ''}">Enquire ↗</a>
     `;

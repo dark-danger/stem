@@ -57,12 +57,12 @@
       {
         "heading": "Inside the Orientation Session at MMIS Karnal",
         "paragraphs": [
-          "During the lab briefing, students gathered inside the school lab room to explore the complete workflow followed in a STEM Statics classroom. The mentor walked the batch through real hardware architecture, safe 5V power rules, clean breadboard wiring habits, and how individual student kits eliminate crowded shared tables.",
+          "During the lab briefing, students gathered inside the school lab room to explore the complete workflow followed in a STEM Statics classroom. The mentor walked the batch through real hardware architecture, safe 5V power rules, clean breadboard wiring habits, and how 384+ structured projects replace crowded shared tables.",
           "Students actively asked questions about autonomous cars, ultrasonic obstacle detection, environmental sensors, and how classroom Arduino circuits evolve into exhibition-ready IoT prototypes."
         ],
         "bullets": [
           "Introduction to safe 5V DC / USB lab zones and polarity checks before powering circuits.",
-          "Understanding the 1-Student = 1-Kit box model so every learner builds hands-on.",
+          "Understanding our structured Class 1–12 practical track so every learner builds hands-on.",
           "How pin-to-pin wired Help Books simplify breadboard connections and Arduino sketch uploads.",
           "Overview of monthly build milestones leading up to annual school science exhibitions."
         ]
@@ -168,7 +168,7 @@
     "faqs": [
       {
         "q": "Is outdoor Arduino testing safe for middle-school students?",
-        "a": "Yes. Field kits run strictly on low-voltage 5V DC / battery power with zero mains electricity exposure."
+        "a": "Yes. Outdoor field setups run strictly on low-voltage 5V DC / battery power with zero mains electricity exposure."
       },
       {
         "q": "Can STEM Statics bring field workshops to schools across Jind and Haryana?",

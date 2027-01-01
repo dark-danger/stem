@@ -25,12 +25,26 @@ function showLogin() {
   $('loginView').classList.remove('hidden');
   $('dashView').classList.add('hidden');
   $('logoutBtn').classList.add('hidden');
+  if ($('currentUserBadge')) $('currentUserBadge').classList.add('hidden');
+  if ($('dbStatusBadge')) $('dbStatusBadge').classList.add('hidden');
 }
 
-function showDash() {
+function showDash(userInfo) {
   $('loginView').classList.add('hidden');
   $('dashView').classList.remove('hidden');
   $('logoutBtn').classList.remove('hidden');
+  if (userInfo && userInfo.user) {
+    sessionStorage.setItem('stem_admin_user', userInfo.user);
+  }
+  const activeUser = (userInfo && userInfo.user) || sessionStorage.getItem('stem_admin_user') || '';
+  if ($('currentUserBadge') && activeUser) {
+    $('currentUserBadge').textContent = `User: ${activeUser}`;
+    $('currentUserBadge').classList.remove('hidden');
+  }
+  if ($('dbStatusBadge')) {
+    $('dbStatusBadge').textContent = (userInfo && userInfo.dbConnected) ? 'Supabase Live' : 'DB Ready';
+    $('dbStatusBadge').className = 'pill ok';
+  }
   loadAllAdmin();
 }
 
@@ -74,7 +88,7 @@ $('loginForm').addEventListener('submit', async (e) => {
     }
     authToken = data.token;
     sessionStorage.setItem('stem_admin_token', authToken);
-    showDash();
+    showDash(data);
   } catch (err) {
     errBox.innerHTML = `<div class="form-msg err">Server se connect nahi ho paya (${esc(err.message)}). Check karein server port 3005 par chal raha hai.</div>`;
   } finally {
@@ -89,11 +103,42 @@ $('logoutBtn').addEventListener('click', async () => {
   await apiFetch('/api/admin/logout', { method: 'POST' });
   authToken = '';
   sessionStorage.removeItem('stem_admin_token');
+  sessionStorage.removeItem('stem_admin_user');
   showLogin();
 });
 
+// Forgot / Master Recovery Key flow on Login Screen
+if ($('forgotPassBtn')) {
+  $('forgotPassBtn').addEventListener('click', () => $('forgotPanel').classList.toggle('hidden'));
+}
+if ($('closeForgotBtn')) {
+  $('closeForgotBtn').addEventListener('click', () => $('forgotPanel').classList.add('hidden'));
+}
+if ($('recoverForm')) {
+  $('recoverForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('recMsg').innerHTML = '';
+    const res = await fetch('/api/admin/recover-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: $('recUser').value,
+        recoveryKey: $('recKey').value,
+        newPassword: $('recNewPass').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      $('recMsg').innerHTML = `<div class="form-msg err">${esc(data.error || 'Recovery failed')}</div>`;
+      return;
+    }
+    $('recMsg').innerHTML = `<div class="form-msg ok">${esc(data.message)}</div>`;
+    $('recoverForm').reset();
+  });
+}
+
 // ==================== TABS ====================
-const ALL_TABS = ['overview', 'expenses', 'sales', 'operations', 'employees', 'gallery', 'feedback', 'enquiries', 'googlesync'];
+const ALL_TABS = ['overview', 'expenses', 'sales', 'operations', 'employees', 'gallery', 'feedback', 'enquiries', 'audit', 'googlesync'];
 document.querySelectorAll('[data-atab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.atab;
@@ -101,6 +146,10 @@ document.querySelectorAll('[data-atab]').forEach((btn) => {
     ALL_TABS.forEach((t) => {
       if ($(`atab-${t}`)) $(`atab-${t}`).classList.toggle('hidden', t !== target);
     });
+    if (target === 'audit') {
+      loadAdminUsers();
+      loadAuditLogs();
+    }
   });
 });
 
@@ -411,18 +460,157 @@ async function loadAdminEnquiries() {
   });
 }
 
+function fmtIST(iso) {
+  if (!iso) return '—';
+  try {
+    return new Date(iso).toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    });
+  } catch {
+    return String(iso);
+  }
+}
+
+async function loadAdminUsers() {
+  const tbody = $('adminUsersBody');
+  if (!tbody) return;
+  const res = await apiFetch('/api/admin/users');
+  if (!res.ok) return;
+  const data = await res.json();
+  const items = data.items || [];
+  tbody.innerHTML = items
+    .map(
+      (u) => `
+      <tr>
+        <td><strong>${esc(u.username)}</strong><br/><span style="font-size:11px;color:var(--muted);">${esc(u.role)}</span></td>
+        <td style="font-size:12px;">${esc(fmtIST(u.last_login_at))}</td>
+        <td style="font-size:12px;">${esc(fmtIST(u.updated_at))}</td>
+        <td><button type="button" class="btn btn-outline btn-sm" data-reset-user="${esc(u.username)}">Reset Password</button></td>
+      </tr>`
+    )
+    .join('');
+
+  tbody.querySelectorAll('[data-reset-user]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = btn.dataset.resetUser;
+      const newPass = prompt(`Enter new password for "${target}" (min 6 characters):`);
+      if (newPass === null) return;
+      if (newPass.length < 6) {
+        $('resetUserMsg').innerHTML = '<div class="form-msg err">Password must be at least 6 characters.</div>';
+        return;
+      }
+      const r = await apiFetch('/api/admin/users/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetUsername: target, newPassword: newPass }),
+      });
+      const out = await r.json();
+      if (!r.ok) {
+        $('resetUserMsg').innerHTML = `<div class="form-msg err">${esc(out.error || 'Failed')}</div>`;
+        return;
+      }
+      if (out.token) {
+        authToken = out.token;
+        sessionStorage.setItem('stem_admin_token', authToken);
+      }
+      $('resetUserMsg').innerHTML = `<div class="form-msg ok">${esc(out.message)}</div>`;
+      loadAdminUsers();
+      loadAuditLogs();
+    });
+  });
+}
+
+async function loadAuditLogs() {
+  const tbody = $('auditLogsBody');
+  if (!tbody) return;
+  const user = $('auditUserFilter') ? $('auditUserFilter').value : 'All';
+  const mod = $('auditModFilter') ? $('auditModFilter').value : 'All';
+  const qs = `?user=${encodeURIComponent(user)}&module=${encodeURIComponent(mod)}&limit=250`;
+  const res = await apiFetch(`/api/admin/audit-logs${qs}`);
+  if (!res.ok) return;
+  const data = await res.json();
+  const items = data.items || [];
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">No activity logs match this filter yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items
+    .map((l) => {
+      const actCls = l.action.includes('DELETE') || l.action.includes('FAIL') ? 'due' : (l.action === 'LOGIN' || l.action === 'CREATE' ? 'ok' : '');
+      return `
+      <tr>
+        <td style="white-space:nowrap;font-size:11.5px;">${esc(fmtIST(l.created_at))}</td>
+        <td><strong>${esc(l.username)}</strong></td>
+        <td><span class="pill ${actCls}">${esc(l.action)}</span></td>
+        <td style="font-size:11.5px;text-transform:uppercase;color:var(--muted);font-weight:700;">${esc(l.module)}</td>
+        <td style="font-family:monospace;font-size:11.5px;">${esc(l.entity_id || '—')}</td>
+        <td style="font-size:12.2px;">${esc(l.summary || '')}</td>
+        <td style="font-size:11px;color:var(--muted);">${esc(l.ip || '—')}</td>
+      </tr>`;
+    })
+    .join('');
+}
+
+if ($('changePassForm')) {
+  $('changePassForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('cpMsg').innerHTML = '';
+    const cur = $('cpCurrent').value;
+    const nw = $('cpNew').value;
+    const cf = $('cpConfirm').value;
+    if (nw !== cf) {
+      $('cpMsg').innerHTML = '<div class="form-msg err">New password and Confirm password do not match.</div>';
+      return;
+    }
+    const r = await apiFetch('/api/admin/change-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currentPassword: cur, newPassword: nw }),
+    });
+    const out = await r.json();
+    if (!r.ok) {
+      $('cpMsg').innerHTML = `<div class="form-msg err">${esc(out.error || 'Failed to update password')}</div>`;
+      return;
+    }
+    if (out.token) {
+      authToken = out.token;
+      sessionStorage.setItem('stem_admin_token', authToken);
+    }
+    $('changePassForm').reset();
+    $('cpMsg').innerHTML = `<div class="form-msg ok">${esc(out.message)}</div>`;
+    loadAdminUsers();
+    loadAuditLogs();
+  });
+}
+
+if ($('auditUserFilter')) $('auditUserFilter').addEventListener('change', loadAuditLogs);
+if ($('auditModFilter')) $('auditModFilter').addEventListener('change', loadAuditLogs);
+if ($('auditRefreshBtn')) $('auditRefreshBtn').addEventListener('click', () => { loadAdminUsers(); loadAuditLogs(); });
+
 function loadAllAdmin() {
   if (typeof window.loadBusinessModules === 'function') window.loadBusinessModules();
   loadAdminGallery();
   loadAdminFeedback();
   loadAdminEnquiries();
+  loadAdminUsers();
+  loadAuditLogs();
 }
 
 // Check saved session on load
 (async () => {
   if (authToken) {
     const res = await apiFetch('/api/admin/session');
-    if (res.ok) return showDash();
+    if (res.ok) {
+      const info = await res.json();
+      return showDash(info);
+    }
   }
   showLogin();
 })();

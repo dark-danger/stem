@@ -51,7 +51,7 @@ async function loadGallery() {
     const items = limit > 0 ? allItems.slice(0, limit) : allItems;
 
     if (!items.length) {
-      grid.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">No photos in this category yet. Upload student or lab photos from the Admin Panel.</div>';
+      grid.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">No photos in this category yet.</div>';
       return;
     }
 
@@ -107,7 +107,7 @@ async function loadFeedback() {
     if (!items.length) {
       wrap.innerHTML = `
         <div class="empty-box">
-          School &amp; principal testimonials added from the <a href="/admin" style="color:#0d9488;font-weight:700;">Admin Panel</a> will appear here automatically.
+          Verified school &amp; educator testimonials will appear here shortly.
         </div>`;
       return;
     }

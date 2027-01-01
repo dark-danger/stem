@@ -1296,3 +1296,63 @@ code {
   .blog-feature-img { border-right: none; border-bottom: 1px solid var(--line-strong); }
   .blog-grid, .blog-gal-grid, .blog-gal-grid.cols-3, .topic-grid { grid-template-columns: 1fr; }
 }
+
+/* ==================== 384+ PROJECTS CATALOG ==================== */
+.proj-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.proj-card {
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  padding: 22px;
+  scroll-margin-top: 76px;
+}
+.proj-club-card {
+  border-color: var(--ink);
+}
+.proj-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 14px;
+}
+.proj-card-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+ol.proj-list {
+  list-style: none;
+  column-count: 2;
+  column-gap: 18px;
+  font-size: 12.6px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+ol.proj-club-list {
+  column-count: 3;
+}
+ol.proj-list li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #f1f1f1;
+  break-inside: avoid;
+}
+ol.proj-list li span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 18px;
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .proj-class-grid { grid-template-columns: 1fr; }
+  ol.proj-list, ol.proj-club-list { column-count: 1; }
+}

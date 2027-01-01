@@ -76,7 +76,7 @@ function headBlock({ title, description, canonical, ogImage, ogType = 'website',
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(fullImg)}" />
 
-  <link rel="stylesheet" href="/editorial.css?v=3" />
+  <link rel="stylesheet" href="/editorial.css?v=4" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>`;
 }
@@ -220,7 +220,7 @@ function renderBlogIndex(blogs) {
     </section>
   </main>
   <footer id="siteFooter"></footer>
-  <script src="/layout.js?v=3"></script>
+  <script src="/layout.js?v=5"></script>
 </body>
 </html>`;
 }
@@ -410,7 +410,7 @@ function renderBlogPost(post, allBlogs) {
     </div>
   </div>
 
-  <script src="/layout.js?v=3"></script>
+  <script src="/layout.js?v=5"></script>
   <script>
     document.querySelectorAll('.blog-gal-fig').forEach((fig) => {
       fig.addEventListener('click', () => {
@@ -499,7 +499,7 @@ function renderTopicsPage(seoData) {
       <div class="container">
         <div class="breadcrumb"><a href="/">Home</a> / Solutions &amp; Topics Directory</div>
         <h1>Robotics, School &amp; Composite Lab Topic Index</h1>
-        <p>Browse <strong>${seoData.totalCategories} specialized categories</strong> &times; <strong>${seoData.keywordsPerCategory} curated topics each</strong> (<strong>${seoData.totalKeywords.toLocaleString('en-IN')} unique terms</strong>) covering labs, kits, Composite PCB setups, curriculum, workshops, and regions across India.</p>
+        <p>Browse <strong>${seoData.totalCategories} specialized categories</strong> &times; <strong>${seoData.keywordsPerCategory} curated topics each</strong> (<strong>${seoData.totalKeywords.toLocaleString('en-IN')} unique terms</strong>) covering labs, 384+ projects, Composite PCB setups, workshops, and regions across India.</p>
 
         <div class="topic-toolbar">
           <input type="search" id="topicSearch" class="topic-search" placeholder="Search any topic (e.g. Karnal, composite, ESP32, granite, ATL, Jind)..." aria-label="Search topics" />
@@ -544,7 +544,7 @@ function renderTopicsPage(seoData) {
     </section>
   </main>
   <footer id="siteFooter"></footer>
-  <script src="/layout.js?v=3"></script>
+  <script src="/layout.js?v=5"></script>
   <script>
     (function () {
       const search = document.getElementById('topicSearch');
@@ -595,12 +595,193 @@ function renderTopicsPage(seoData) {
 </html>`;
 }
 
+function renderProjectsPage(projData) {
+  const canonical = `${SITE_URL}/projects`;
+  const classes = projData.classes || [];
+  const club50 = projData.club50 || [];
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      orgJsonLd(),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: '384+ School Projects', item: canonical },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        name: 'STEM Statics — 384+ Guided School Robotics, Electronics & IoT Projects (Class 1–12)',
+        description:
+          'Explore all 384 guided practical hardware projects across Classes 1 to 12 (32 builds per class) plus 50 exhibition-grade Major Club Builds powered by STEM Statics & Scientific Solution.',
+        url: canonical,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: projData.totalProjects || 434,
+          itemListElement: classes.map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: `Class ${c.class} (${c.band}) — ${c.count} Guided Projects`,
+            url: `${canonical}#class-${c.class}`,
+          })),
+        },
+      },
+    ],
+  };
+
+  return `${headBlock({
+    title: '384+ Robotics, Electronics & IoT School Projects (Class 1–12) + 50 Club Builds — STEM Statics',
+    description:
+      'Browse all 384 guided hands-on projects for Classes 1 to 12 (32 projects per class every year) plus 50 Major Club Exhibition Builds. Backed by wired Help Books & offline coding — STEM Statics by Scientific Solution.',
+    canonical,
+    ogImage: '/uploads/gallery/real_primary_smart_highway.jpg',
+    keywords: [
+      '384 school robotics projects',
+      'Class 1 to 12 robotics projects',
+      '32 projects per class STEM',
+      '50 major club robotics builds',
+      'Arduino ESP32 school projects India',
+      'foundation explorer builder projects',
+      'STEM Statics Scientific Solution',
+    ],
+    jsonLd,
+  })}
+<body data-page="projects">
+  <header id="siteHeader"></header>
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> / 384+ Projects</div>
+        <h1>384+ Guided Projects.<br/>Class 1 to 12 + 50 Club Builds.</h1>
+        <p>Every class completes <strong>32 real, hands-on hardware projects every year</strong> — backed by pin-to-pin wired Help Books, verified <code>.ino</code> sketches, and offline coding workflows. Plus <strong>50 Major Club Builds</strong> for annual exhibitions.</p>
+
+        <div class="ed-stats" style="margin-top:26px;">
+          <div class="ed-stat"><strong>384+</strong><span>Class 1–12 Projects</span></div>
+          <div class="ed-stat"><strong>32 / Yr</strong><span>Builds Every Class</span></div>
+          <div class="ed-stat"><strong>50+</strong><span>Major Club Builds</span></div>
+          <div class="ed-stat"><strong>434</strong><span>Total Verified Builds</span></div>
+        </div>
+
+        <div class="topic-toolbar">
+          <input type="search" id="projSearch" class="topic-search" placeholder="Search any project (e.g. radar, solar, GSM, traffic, ESP32, soil)..." aria-label="Search projects" />
+          <div class="topic-stats" id="projCount">12 Classes + Club 50 &bull; 434 Builds</div>
+        </div>
+        <div class="gal-filters" id="projFilters" style="margin-top:14px;margin-bottom:0;">
+          <button type="button" class="ctab active" data-pband="All">All (434)</button>
+          <button type="button" class="ctab" data-pband="Foundation">Foundation 1–4 (128)</button>
+          <button type="button" class="ctab" data-pband="Explorer">Explorer 5–8 (128)</button>
+          <button type="button" class="ctab" data-pband="Builder IoT">Builder IoT 9–12 (128)</button>
+          <button type="button" class="ctab" data-pband="Club 50">Club Mega Builds (50)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section ed-section-alt">
+      <div class="container">
+        <div class="proj-class-grid" id="projGrid">
+          ${classes
+            .map(
+              (c) => `
+          <article class="proj-card" id="class-${c.class}" data-band="${esc(c.band)}" data-search="${esc(('class ' + c.class + ' ' + c.band + ' ' + c.projects.join(' ')).toLowerCase())}">
+            <div class="proj-card-head">
+              <div>
+                <div class="pillar-num" style="margin-bottom:3px;">${esc(c.band)} &bull; 10-Month Track</div>
+                <h2>Class ${c.class}</h2>
+              </div>
+              <span class="kit-badge">${c.count} Projects</span>
+            </div>
+            <ol class="proj-list">
+              ${c.projects.map((p, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(p)}</li>`).join('')}
+            </ol>
+          </article>`
+            )
+            .join('')}
+        </div>
+
+        <article class="proj-card proj-club-card" id="club-50" data-band="Club 50" data-search="${esc(('club 50 major exhibition builds ' + club50.join(' ')).toLowerCase())}" style="margin-top:22px;">
+          <div class="proj-card-head">
+            <div>
+              <div class="pillar-num" style="margin-bottom:3px;">Annual Exhibitions &amp; Inter-School Competitions</div>
+              <h2>50 Major Club Builds</h2>
+            </div>
+            <span class="kit-badge">${club50.length} Mega Projects</span>
+          </div>
+          <ol class="proj-list proj-club-list">
+            ${club50.map((p, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(p)}</li>`).join('')}
+          </ol>
+        </article>
+        <div class="empty-box hidden" id="projEmpty">No matching projects found. Clear your search or call <strong>9211067540</strong> for custom builds.</div>
+      </div>
+    </section>
+
+    <section class="ed-section" style="border-bottom:none;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Bring All 384+ Projects to Your School</h2>
+            <p>Request our complete Class 1–12 project proposal, sample Help Book PDF, or a live campus demo from Scientific Solution.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact">Request 384+ Project Proposal ↗</a>
+            <a class="btn btn-outline" href="/brochure">View Brochure PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <script src="/layout.js?v=5"></script>
+  <script>
+    (function () {
+      const search = document.getElementById('projSearch');
+      const countEl = document.getElementById('projCount');
+      const emptyEl = document.getElementById('projEmpty');
+      const cards = [...document.querySelectorAll('.proj-card')];
+      const buttons = [...document.querySelectorAll('#projFilters .ctab')];
+      let activeBand = 'All';
+
+      function apply() {
+        const q = (search.value || '').trim().toLowerCase();
+        let shownCards = 0;
+        let shownItems = 0;
+        cards.forEach((card) => {
+          const bandOk = activeBand === 'All' || card.dataset.band === activeBand;
+          const qOk = !q || card.dataset.search.includes(q);
+          const vis = bandOk && qOk;
+          card.classList.toggle('hidden', !vis);
+          if (vis) {
+            shownCards++;
+            card.querySelectorAll('.proj-list li').forEach((li) => {
+              const hit = !q || li.textContent.toLowerCase().includes(q) || card.querySelector('h2').textContent.toLowerCase().includes(q);
+              li.classList.toggle('hidden', !hit);
+              if (hit) shownItems++;
+            });
+          }
+        });
+        countEl.textContent = shownCards + ' track(s) • ' + shownItems + ' builds';
+        emptyEl.classList.toggle('hidden', shownCards > 0);
+      }
+      search.addEventListener('input', apply);
+      buttons.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeBand = b.dataset.pband;
+          buttons.forEach((x) => x.classList.toggle('active', x === b));
+          apply();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>`;
+}
+
 function renderSitemapXml(blogs) {
   const today = new Date().toISOString().slice(0, 10);
   const core = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
+    { path: '/projects', priority: '1.0', changefreq: 'weekly' },
     { path: '/about', priority: '0.9', changefreq: 'monthly' },
-    { path: '/kits', priority: '0.95', changefreq: 'weekly' },
     { path: '/gallery', priority: '0.85', changefreq: 'weekly' },
     { path: '/blog', priority: '0.95', changefreq: 'weekly' },
     { path: '/topics', priority: '0.9', changefreq: 'monthly' },
@@ -627,6 +808,7 @@ module.exports = {
   renderBlogIndex,
   renderBlogPost,
   renderTopicsPage,
+  renderProjectsPage,
   renderSitemapXml,
   renderRobotsTxt,
 };

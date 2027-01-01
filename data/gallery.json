@@ -1,5 +1,59 @@
 [
   {
+    "id": "gal_real01hw",
+    "filename": "real_primary_smart_highway.jpg",
+    "url": "/uploads/gallery/real_primary_smart_highway.jpg",
+    "title": "Smart Highway & Streetlight Arduino Prototype",
+    "category": "Students & Classroom",
+    "school": "Primary School Hands-On STEM Build",
+    "createdAt": "2027-01-01T09:05:00.000Z"
+  },
+  {
+    "id": "gal_real02cb",
+    "filename": "real_coding_bootcamp.jpg",
+    "url": "/uploads/gallery/real_coding_bootcamp.jpg",
+    "title": "Hands-On Electronics & Coding Bootcamp",
+    "category": "Workshops & Exhibitions",
+    "school": "Arduino Kit & Breadboard Session",
+    "createdAt": "2027-01-01T09:04:00.000Z"
+  },
+  {
+    "id": "gal_real03mg",
+    "filename": "real_mmis_students_group.jpg",
+    "url": "/uploads/gallery/real_mmis_students_group.jpg",
+    "title": "Grade VII Student Innovators with Mentor",
+    "category": "Students & Classroom",
+    "school": "M.M. International School, Karnal",
+    "createdAt": "2027-01-01T09:03:00.000Z"
+  },
+  {
+    "id": "gal_real04ws",
+    "filename": "real_wearable_sensor_workshop.jpg",
+    "url": "/uploads/gallery/real_wearable_sensor_workshop.jpg",
+    "title": "Wearable Sensor & Arduino Prototyping Workshop",
+    "category": "Workshops & Exhibitions",
+    "school": "Live Hardware Lab Session",
+    "createdAt": "2027-01-01T09:02:00.000Z"
+  },
+  {
+    "id": "gal_real05mo",
+    "filename": "real_mmis_lab_orientation.jpg",
+    "url": "/uploads/gallery/real_mmis_lab_orientation.jpg",
+    "title": "Robotics & STEM Lab Orientation Session",
+    "category": "School Lab Setup",
+    "school": "M.M. International School, Karnal",
+    "createdAt": "2027-01-01T09:01:00.000Z"
+  },
+  {
+    "id": "gal_real06ua",
+    "filename": "real_udaan_award_2026.jpg",
+    "url": "/uploads/gallery/real_udaan_award_2026.jpg",
+    "title": "Award of Honour — UDAAN Annual Sports Meet 2026",
+    "category": "Workshops & Exhibitions",
+    "school": "Excellence in Technology & Innovation Mentor",
+    "createdAt": "2027-01-01T09:00:00.000Z"
+  },
+  {
     "id": "gal_c270ca87",
     "filename": "seed_Class_6_Gemini_Lab_Photo.jpg",
     "url": "/uploads/gallery/seed_Class_6_Gemini_Lab_Photo.jpg",

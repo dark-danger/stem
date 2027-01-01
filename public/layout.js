@@ -6,8 +6,10 @@
     { num: '02', key: 'about', label: 'How We Work', href: '/about' },
     { num: '03', key: 'kits', label: 'Kits & BOM', href: '/kits' },
     { num: '04', key: 'gallery', label: 'Gallery', href: '/gallery' },
-    { num: '05', key: 'feedback', label: 'Feedback', href: '/feedback' },
-    { num: '06', key: 'contact', label: 'Contact', href: '/contact' },
+    { num: '05', key: 'blog', label: 'Blog & Workshops', href: '/blog' },
+    { num: '06', key: 'topics', label: '50 Topic Hubs', href: '/topics' },
+    { num: '07', key: 'feedback', label: 'Feedback', href: '/feedback' },
+    { num: '08', key: 'contact', label: 'Contact', href: '/contact' },
   ];
 
   // Minimal Top Bar + Slide-out White Editorial Drawer
@@ -88,6 +90,8 @@
           <a href="/about">How We Work</a>
           <a href="/kits">Kits &amp; BOM</a>
           <a href="/gallery">Gallery</a>
+          <a href="/blog">Blog</a>
+          <a href="/topics">50 Topic Hubs</a>
           <a href="/feedback">Feedback</a>
           <a href="/contact">Contact</a>
           <a href="/brochure">Brochure</a>

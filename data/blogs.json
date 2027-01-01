@@ -1,0 +1,285 @@
+[
+  {
+    "slug": "mm-international-school-karnal-robotics-workshop",
+    "title": "Robotics & STEM Lab Orientation Workshop at M.M. International School, Karnal",
+    "shortTitle": "MMIS Karnal Robotics Workshop",
+    "category": "School Workshops",
+    "location": "M.M. International School, Karnal, Haryana",
+    "date": "2026-12-18",
+    "displayDate": "December 2026",
+    "readTime": "5 min read",
+    "author": "STEM Statics Team • Scientific Solution",
+    "coverImage": "/uploads/gallery/real_mmis_lab_orientation.jpg",
+    "coverAlt": "Robotics and STEM lab orientation briefing with students at M.M. International School, Karnal",
+    "excerpt": "Inside our interactive Robotics & STEM Lab orientation at M.M. International School, Karnal — introducing Grade VII students to real hardware workflows, lab safety discipline, and hands-on engineering builds.",
+    "metaDescription": "Highlights and photos from the STEM Statics Robotics & STEM Lab Orientation Workshop at M.M. International School, Karnal (Haryana). Grade VII student innovators, safety training, and hands-on hardware roadmap.",
+    "keywords": [
+      "M.M. International School Karnal robotics workshop",
+      "robotics workshop in Karnal",
+      "STEM lab orientation Haryana",
+      "school robotics lab Karnal",
+      "STEM Statics Scientific Solution",
+      "Grade 7 robotics workshop",
+      "NEP 2020 skill lab Karnal",
+      "hands-on Arduino workshop school"
+    ],
+    "highlights": [
+      { "label": "Host School", "value": "M.M. International School, Karnal" },
+      { "label": "Batch Focus", "value": "Grade VII Innovators & Lab Orientation" },
+      { "label": "Core Topics", "value": "Lab Safety, 5V Hardware & Build Workflow" },
+      { "label": "Organized By", "value": "STEM Statics (Scientific Solution)" }
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/gallery/real_mmis_lab_orientation.jpg",
+        "caption": "Lab orientation session at M.M. International School, Karnal — mentoring full student batches on safety discipline, hardware workflows, and project milestones.",
+        "alt": "STEM Statics mentor conducting robotics lab orientation at M.M. International School, Karnal"
+      },
+      {
+        "src": "/uploads/gallery/real_mmis_students_group.jpg",
+        "caption": "Grade VII Ganga student innovators with the STEM Statics mentor inside M.M. International School, Karnal after completing their interactive briefing.",
+        "alt": "Grade VII students of M.M. International School, Karnal smiling with STEM Statics mentor"
+      },
+      {
+        "src": "/assets/lab_workbench.jpg",
+        "caption": "Reference 4-in-1 multi-sensor Arduino workbench architecture (OLED, DHT11, HC-SR04, sound sensor, push buttons & LEDs) used across STEM Statics school programs.",
+        "alt": "Reference hands-on Arduino sensor workbench station used in STEM Statics labs"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Turning Curiosity into Structured Lab Engineering",
+        "paragraphs": [
+          "The best way to spark a lifelong love for engineering is to replace passive slide lectures with real, tangible hardware right on day one. At M.M. International School, Karnal, STEM Statics (backed by Scientific Solution) conducted an engaging Robotics & STEM Lab Orientation Workshop designed to prepare students for practical, year-round robotics and electronics learning.",
+          "Rather than rushing straight into complex code, the session focused on building confidence, safety awareness, and team discipline — ensuring every student understands how modern microcontrollers, sensors, and actuators interact inside a real engineering laboratory."
+        ]
+      },
+      {
+        "heading": "Inside the Orientation Session at MMIS Karnal",
+        "paragraphs": [
+          "During the lab briefing, students gathered inside the school lab room to explore the complete workflow followed in a STEM Statics classroom. The mentor walked the batch through real hardware architecture, safe 5V power rules, clean breadboard wiring habits, and how individual student kits eliminate crowded shared tables.",
+          "Students actively asked questions about autonomous cars, ultrasonic obstacle detection, environmental sensors, and how classroom Arduino circuits evolve into exhibition-ready IoT prototypes."
+        ],
+        "bullets": [
+          "Introduction to safe 5V DC / USB lab zones and polarity checks before powering circuits.",
+          "Understanding the 1-Student = 1-Kit box model so every learner builds hands-on.",
+          "How pin-to-pin wired Help Books simplify breadboard connections and Arduino sketch uploads.",
+          "Overview of monthly build milestones leading up to annual school science exhibitions."
+        ]
+      },
+      {
+        "heading": "Celebrating Grade VII Student Innovators",
+        "paragraphs": [
+          "One of the standout moments from M.M. International School, Karnal was the energy and curiosity shown by the Grade VII students (Ganga section). Their enthusiasm during Q&A and eagerness to work collaboratively captured exactly what NEP 2020 experiential learning stands for.",
+          "With clear mentor guidance, students quickly saw that robotics is not just for competitions — it is a practical problem-solving skill combining physics, mathematics, logic, and real-world creativity."
+        ]
+      },
+      {
+        "heading": "From Orientation to 384+ Guided School Builds",
+        "paragraphs": [
+          "Every STEM Statics orientation sets the stage for our structured 10-month academic roadmap: Month 1 builds lab safety and multimeter fluency, Months 2–9 deliver 4 practical builds per month (32 projects per class every year across Classes 1 to 12 = 384+ total builds), and Month 10 culminates in the Annual STEM & Robotics Exhibition powered by our 50+ Major Club project bucket.",
+          "Because our Arduino and ESP32 programming workflows run cleanly offline without requiring high-speed Wi-Fi, schools in Karnal, Jind, Panipat, and across India achieve reliable weekly lab execution on standard campus computers."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can STEM Statics host a similar robotics orientation workshop at our school in Karnal or Haryana?",
+        "a": "Yes! We conduct live on-campus robotics orientation sessions, hands-on Arduino bootcamps, and principal/faculty demos across Karnal, Jind, Panipat, Kurukshetra, Rohtak, Ambala, Delhi NCR, and Pan India."
+      },
+      {
+        "q": "Do students need prior coding experience to attend a STEM Statics workshop?",
+        "a": "No prior coding is required. Sessions start from safe 5V circuit basics, sensor concepts, and step-by-step wired Help Books so every student from Class 1 to 12 participates actively."
+      },
+      {
+        "q": "How can schools book a workshop or request the 384+ project proposal?",
+        "a": "Reach our school desk directly on 9211067540 / 9466745403, email contact@stemstatics.com, or submit your campus details on the Contact page."
+      }
+    ]
+  },
+  {
+    "slug": "dps-jind-outdoor-soil-moisture-field-lab",
+    "title": "Outdoor Field Engineering at Delhi Public School, Jind: Live Arduino Soil Moisture Lab",
+    "shortTitle": "DPS Jind Outdoor Field Lab",
+    "category": "Field Labs",
+    "location": "Delhi Public School, Jind, Haryana",
+    "date": "2026-12-29",
+    "displayDate": "December 2026",
+    "readTime": "4 min read",
+    "author": "STEM Statics Team • Scientific Solution",
+    "coverImage": "/uploads/gallery/real_dps_jind_field_team.jpg",
+    "coverAlt": "Delhi Public School Jind students testing Arduino soil moisture sensors outdoors around a campus sapling",
+    "excerpt": "Moving hardware out of the classroom: DPS Jind students deployed portable Arduino UNO + soil moisture circuits directly in real campus soil to observe moisture readings and connect coding to smart agriculture.",
+    "metaDescription": "See how Delhi Public School, Jind students conducted outdoor Arduino soil moisture field testing with STEM Statics — bridging classroom robotics with smart agriculture and NEP 2020 experiential learning.",
+    "keywords": [
+      "Delhi Public School Jind robotics",
+      "DPS Jind STEM lab",
+      "robotics lab in Jind Haryana",
+      "soil moisture sensor Arduino school",
+      "smart irrigation school project",
+      "outdoor STEM field lab India",
+      "experiential science workshop Haryana"
+    ],
+    "highlights": [
+      { "label": "Host School", "value": "Delhi Public School, Jind" },
+      { "label": "Field Setup", "value": "Arduino UNO + Soil Moisture Sensor Probe" },
+      { "label": "Skill Focus", "value": "Smart Agriculture & Live Data Logging" },
+      { "label": "Organized By", "value": "STEM Statics (Scientific Solution)" }
+    ],
+    "gallery": [
+      {
+        "src": "/uploads/gallery/real_dps_jind_field_team.jpg",
+        "caption": "DPS Jind student team gathering around a live Arduino + soil moisture circuit near a campus sapling, recording real-time observations in notebooks.",
+        "alt": "Students of Delhi Public School, Jind observing live Arduino soil moisture test outdoors"
+      },
+      {
+        "src": "/uploads/gallery/real_dps_jind_soil_probe.jpg",
+        "caption": "Hands-on probe calibration in real soil — comparing dry vs. watered conductivity values to determine automated irrigation thresholds.",
+        "alt": "DPS Jind students inserting soil moisture probe connected to Arduino beside a tree"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Science Comes Alive Outside the Four Walls",
+        "paragraphs": [
+          "Testing a sensor inside a cup of water on a desk teaches syntax — but inserting that same sensor into living campus soil next to a real tree teaches engineering. At Delhi Public School, Jind, students stepped outdoors with portable 5V Arduino UNO rigs and soil-moisture probes to measure real ground conditions first-hand.",
+          "Working in small teams with notebooks in hand, learners connected hardware wiring directly to environmental awareness, water conservation, and smart-farming automation."
+        ]
+      },
+      {
+        "heading": "The 4-Step Outdoor Field Learning Loop",
+        "paragraphs": [
+          "Our field modules follow a repeatable scientific method that mirrors how real IoT engineers validate prototypes before deploying them in farms or smart cities:"
+        ],
+        "bullets": [
+          "Step 01 — Build & Test Indoors: Wire and verify Arduino + soil sensor polarity safely on classroom breadboards.",
+          "Step 02 — Deploy in Living Soil: Carry the portable 5V rig outdoors and insert probes at real plant root zones.",
+          "Step 03 — Log Real Observations: Record dry vs. watered readings in project notebooks to spot threshold ranges.",
+          "Step 04 — Automate Watering: Scale the circuit inside the lab with relays, OLED readouts, buzzers, and mini pumps."
+        ]
+      },
+      {
+        "heading": "Connected AgriTech Projects Across Classes 3 to 12",
+        "paragraphs": [
+          "This single outdoor experiment ties directly into a multi-year AgriTech pathway inside the STEM Statics 384+ project syllabus — including YL-69 / HL-69 Soil Moisture (Class 3–4), Soil Moisture Detector with LCD (Class 5), Smart Irrigation with Movable Pump (Class 6), Automatic Watering System (Class 7), Smart Irrigation System (Class 9), and Agricultural Spray Robot (Class 12)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is outdoor Arduino testing safe for middle-school students?",
+        "a": "Yes. Field kits run strictly on low-voltage 5V DC / battery power with zero mains electricity exposure."
+      },
+      {
+        "q": "Can STEM Statics bring field workshops to schools across Jind and Haryana?",
+        "a": "Yes — call 9211067540 / 9466745403 or email contact@stemstatics.com to schedule a live campus demo."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-design-22x27-composite-science-lab-pcb",
+    "title": "Planning Guide: 22′ × 27′ Composite Science Lab (Physics, Chemistry & Biology) for 32 Students",
+    "shortTitle": "22×27 Composite PCB Lab Guide",
+    "category": "Lab Design Guide",
+    "location": "Pan India Turnkey Lab Architecture",
+    "date": "2027-01-01",
+    "displayDate": "January 2027",
+    "readTime": "6 min read",
+    "author": "Scientific Solution • Engineering Desk",
+    "coverImage": "/assets/lab_composite.jpg",
+    "coverAlt": "22 by 27 feet turnkey Composite Science Lab interior render showing Physics, Chemistry, and Biology zones",
+    "excerpt": "Complete architectural blueprint, room-size options (20′×22′, 20′×27′, 22′×27′), Z-Black granite island bench BOQ, plumbing/MCB checklist, and color themes for CBSE & ICSE Composite Science Labs.",
+    "metaDescription": "Complete planning guide for setting up a 22x27 Composite Science Lab (Physics, Chemistry & Biology) for 32 students — floor plan, granite bench BOQ, safety door, drainage, and color options by Scientific Solution.",
+    "keywords": [
+      "22x27 composite science lab layout",
+      "composite science lab setup India",
+      "CBSE composite PCB lab furniture",
+      "chemistry wet island bench size",
+      "Z-Black granite lab bench",
+      "science lab floor plan 32 students",
+      "Scientific Solution lab furniture"
+    ],
+    "highlights": [
+      { "label": "Primary Room", "value": "22′ × 27′ (594 sq ft)" },
+      { "label": "Student Capacity", "value": "32 Students (Revolving Stools)" },
+      { "label": "Worktop Spec", "value": "18–20 mm Z-Black Granite" },
+      { "label": "Fabrication", "value": "Scientific Solution • Pan India" }
+    ],
+    "gallery": [
+      {
+        "src": "/assets/lab_composite.jpg",
+        "caption": "Option A (Vibrant Orange & Off-White): Full 22′ × 27′ Composite Science Lab interior combining Physics, Chemistry & Biology.",
+        "alt": "22x27 Composite Science Lab 3D interior render in Orange and Off-White"
+      },
+      {
+        "src": "/assets/lab_composite_floorplan.png",
+        "caption": "Scaled top-down floor plan (22′-0″ × 27′-0″): 4′-0″ center aisle, 3′-0″ side aisles, outward 3′-6″ safety door, sinks & rear storage wall.",
+        "alt": "Scaled architectural floor plan for 22x27 Composite Science Lab"
+      },
+      {
+        "src": "/assets/lab_chem_bench.jpg",
+        "caption": "Option B (Crimson Red & Off-White): Chemistry wet island sample bench (7′ × 4′ × 3′ H) with central ceramic sink, twin swan-neck taps & 2-tier reagent rack.",
+        "alt": "Chemistry wet island lab bench with ceramic sink and reagent rack"
+      },
+      {
+        "src": "/assets/lab_phys_bio_bench.jpg",
+        "caption": "Option C (Royal Blue & Light Grey): Physics/Biology dry workbench with power spine, clear glass-door apparatus almirah & revolving stool.",
+        "alt": "Physics and Biology dry workbench with glass-door apparatus almirah and stool"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why Schools Choose a Composite PCB Layout",
+        "paragraphs": [
+          "For many growing CBSE and ICSE schools, dedicating three separate rooms for Physics, Chemistry, and Biology is space-intensive. A well-engineered 22′ × 27′ (594 sq ft) Composite Science Lab delivers all three disciplines safely in one cohesive room seating 32 students — keeping dry electrical/optics zones clearly separated from wet chemical benches and acid storage."
+        ]
+      },
+      {
+        "heading": "Room Size Fit Options (20′, 22′ & 27′ Standards)",
+        "paragraphs": [
+          "Our engineering team adapts bench lengths and aisle clearances cleanly to match existing campus rooms:"
+        ],
+        "bullets": [
+          "22′ × 27′ (594 sq ft — Recommended): 2′-0″ side counters, 4′-0″ wide islands, 4′-0″ center aisle, 3′-0″ side aisles, 32 students.",
+          "20′ × 27′ (540 sq ft — Standard): 1′-6″ side counters, 3′-0″ center aisle, full 4′-0″ wide islands retained, 32 students.",
+          "20′ × 22′ (440 sq ft — Compact): 10′-0″ islands (2 × 5′-0″), one side wall counter removed, 1′-6″ rear storage, 24 students."
+        ]
+      },
+      {
+        "heading": "Core Furniture Schedule & Material Standards",
+        "paragraphs": [
+          "Every bench is fabricated using heavy-duty 40×40 mm / 50×25 mm 18-gauge CRCA MS powder-coated square tubing (50–60 microns) with PVC leveling shoes, topped with 18–20 mm chamfered Z-Black polished granite featuring drip-edge grooves."
+        ],
+        "bullets": [
+          "Teacher Demonstration Table (8′-0″ × 2′-6″ × 3′-0″) centered in front of the 8′ × 4′ board.",
+          "Physics Dry Island (7′ × 4′) with central AC socket raceway + Biology Island (7′ × 4′) with corner slide-wash sink.",
+          "2× Chemistry Wet Islands (7′ × 4′ each, joined 14′) with ceramic sinks, twin swan-neck lab taps & 2-tier reagent racks.",
+          "Rear storage wall: 2× glass-door apparatus almirahs, 1× louvered chemical/acid cabinet & 1× mini fume/prep hood counter.",
+          "SS 2-tier utility trolley, 32 height-adjustable revolving stools & 3 color themes (Orange / Crimson Red / Royal Blue)."
+        ]
+      },
+      {
+        "heading": "Mandatory Pre-Installation School-Side Checklist",
+        "paragraphs": [
+          "Before granite benches arrive on campus, ensure four essential civil provisions are ready:"
+        ],
+        "bullets": [
+          "Outward-opening main entry door (minimum 3′-6″ wide) for fire and chemical evacuation safety.",
+          "Floor-level 1/2″ water inlet & 2″ acid-resistant drain aligned under Chemistry & Biology sink zones.",
+          "Dedicated 16A / 6A MCB power circuits feeding Teacher Table, Physics dry spine, Biology spine & wall bench.",
+          "2–3 exhaust fans on rear/right wall, ABC Fire Extinguisher + First Aid box inside door, and Eye-Wash rinse corner."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can Scientific Solution combine a Composite PCB Lab with Robotics & IoT in the same school?",
+        "a": "Yes! We supply standalone Composite PCB labs, standalone Robotics & IoT labs, and dual-zone Hybrid setups under one unified quotation and installation team."
+      },
+      {
+        "q": "How do I request a custom CAD layout and BOQ quotation for my room size?",
+        "a": "Share your room length × width and target student count via contact@stemstatics.com or WhatsApp 9211067540 / 9466745403."
+      }
+    ]
+  }
+]

@@ -9,6 +9,13 @@ const {
   saveIntegrationsConfig,
   syncToGoogle,
 } = require('./google-sync');
+const {
+  renderBlogIndex,
+  renderBlogPost,
+  renderTopicsPage,
+  renderSitemapXml,
+  renderRobotsTxt,
+} = require('./seo-pages');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3005;
@@ -250,6 +257,43 @@ Object.entries(PAGE_ROUTES).forEach(([route, file]) => {
   app.get(route, (_req, res) => {
     res.sendFile(path.join(PUBLIC_DIR, file));
   });
+});
+
+const BLOGS_DB = path.join(SEED_DATA_DIR, 'blogs.json');
+const SEO_TOPICS_DB = path.join(SEED_DATA_DIR, 'seo-topics.json');
+
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').send(renderRobotsTxt());
+});
+
+app.get('/sitemap.xml', (_req, res) => {
+  const blogs = readJson(BLOGS_DB, []);
+  res.type('application/xml').send(renderSitemapXml(blogs));
+});
+
+app.get('/blog', (_req, res) => {
+  const blogs = readJson(BLOGS_DB, []);
+  res.type('html').send(renderBlogIndex(blogs));
+});
+
+app.get('/blog/:slug', (req, res) => {
+  const blogs = readJson(BLOGS_DB, []);
+  const post = blogs.find((b) => b.slug === req.params.slug);
+  if (!post) return res.status(404).type('html').send(renderBlogIndex(blogs));
+  res.type('html').send(renderBlogPost(post, blogs));
+});
+
+app.get('/topics', (_req, res) => {
+  const seoData = readJson(SEO_TOPICS_DB, { totalCategories: 0, keywordsPerCategory: 50, totalKeywords: 0, groups: [], categories: [] });
+  res.type('html').send(renderTopicsPage(seoData));
+});
+
+app.get('/api/blogs', (_req, res) => {
+  res.json({ items: readJson(BLOGS_DB, []) });
+});
+
+app.get('/api/seo-topics', (_req, res) => {
+  res.json(readJson(SEO_TOPICS_DB, { totalCategories: 0, keywordsPerCategory: 50, totalKeywords: 0, groups: [], categories: [] }));
 });
 
 app.get('/api/gallery', (req, res) => {

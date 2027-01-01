@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book School Demo &amp; Contact — STEM Statics</title>
+  <title>Book School Robotics Lab Demo &amp; Contact — STEM Statics (Scientific Solution)</title>
+  <meta name="description" content="Contact STEM Statics (Scientific Solution) on 9211067540 / 9466745403 or contact@stemstatics.com to book a live campus demo, request a Composite PCB lab layout, or get a custom school quotation." />
+  <meta name="keywords" content="contact STEM Statics, book robotics lab demo, composite lab quotation India, school STEM workshop enquiry, Scientific Solution contact 9211067540" />
+  <link rel="canonical" href="https://stemstatics.com/contact" />
+  <meta property="og:title" content="Book School Demo &amp; Contact — STEM Statics" />
+  <meta property="og:description" content="Request a Composite PCB or Robotics Lab quotation, sample Help Book, or free campus demo." />
+  <meta property="og:url" content="https://stemstatics.com/contact" />
   <link rel="icon" type="image/png" href="/assets/STEM_Statics_U7_Icon_512.png" />
-  <link rel="stylesheet" href="/editorial.css?v=1" />
+  <link rel="stylesheet" href="/editorial.css?v=3" />
 </head>
 <body data-page="contact">
   <header id="siteHeader"></header>
@@ -100,7 +106,14 @@
   </main>
 
   <footer id="siteFooter"></footer>
-  <script src="/layout.js?v=2"></script>
+  <script src="/layout.js?v=3"></script>
   <script src="/app.js?v=2"></script>
+  <script>
+    const qTopic = new URLSearchParams(window.location.search).get('topic');
+    const msgEl = document.getElementById('message');
+    if (qTopic && msgEl && !msgEl.value) {
+      msgEl.value = `We would like to enquire about: ${qTopic}`;
+    }
+  </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 [
   {
     "slug": "mm-international-school-karnal-robotics-workshop",
-    "title": "Robotics & STEM Lab Orientation Workshop at M.M. International School, Karnal",
+    "title": "Hands-On Robotics & STEM Workshop at M.M. International School, Karnal",
     "shortTitle": "MMIS Karnal Robotics Workshop",
     "category": "School Workshops",
     "location": "M.M. International School, Karnal, Haryana",
@@ -10,82 +10,82 @@
     "readTime": "5 min read",
     "author": "STEM Statics Team • Scientific Solution",
     "coverImage": "/uploads/gallery/real_mmis_lab_orientation.jpg",
-    "coverAlt": "Robotics and STEM lab orientation briefing with students at M.M. International School, Karnal",
-    "excerpt": "Inside our interactive Robotics & STEM Lab orientation at M.M. International School, Karnal — introducing Grade VII students to real hardware workflows, lab safety discipline, and hands-on engineering builds.",
-    "metaDescription": "Highlights and photos from the STEM Statics Robotics & STEM Lab Orientation Workshop at M.M. International School, Karnal (Haryana). Grade VII student innovators, safety training, and hands-on hardware roadmap.",
+    "coverAlt": "Hands-on Robotics and STEM workshop session with students at M.M. International School, Karnal",
+    "excerpt": "Inside our interactive Robotics & STEM Workshop at M.M. International School, Karnal — introducing Grade VII students to real hardware workflows, 5V safety discipline, and hands-on engineering builds.",
+    "metaDescription": "Highlights and photos from the STEM Statics Hands-On Robotics & STEM Workshop at M.M. International School, Karnal (Haryana). Grade VII student innovators, safety briefing, and interactive hardware session.",
     "keywords": [
       "M.M. International School Karnal robotics workshop",
       "robotics workshop in Karnal",
-      "STEM lab orientation Haryana",
-      "school robotics lab Karnal",
+      "STEM workshop Karnal Haryana",
+      "school robotics workshop Karnal",
       "STEM Statics Scientific Solution",
       "Grade 7 robotics workshop",
-      "NEP 2020 skill lab Karnal",
+      "NEP 2020 hands-on workshop Karnal",
       "hands-on Arduino workshop school"
     ],
     "highlights": [
       { "label": "Host School", "value": "M.M. International School, Karnal" },
-      { "label": "Batch Focus", "value": "Grade VII Innovators & Lab Orientation" },
-      { "label": "Core Topics", "value": "Lab Safety, 5V Hardware & Build Workflow" },
+      { "label": "Format", "value": "Hands-On Robotics & STEM Workshop" },
+      { "label": "Batch Focus", "value": "Grade VII Student Innovators" },
       { "label": "Organized By", "value": "STEM Statics (Scientific Solution)" }
     ],
     "gallery": [
       {
         "src": "/uploads/gallery/real_mmis_lab_orientation.jpg",
-        "caption": "Lab orientation session at M.M. International School, Karnal — mentoring full student batches on safety discipline, hardware workflows, and project milestones.",
-        "alt": "STEM Statics mentor conducting robotics lab orientation at M.M. International School, Karnal"
+        "caption": "Interactive Robotics & STEM Workshop at M.M. International School, Karnal — mentoring student batches on safety discipline, hardware concepts, and live prototyping.",
+        "alt": "STEM Statics mentor conducting hands-on robotics workshop at M.M. International School, Karnal"
       },
       {
         "src": "/uploads/gallery/real_mmis_students_group.jpg",
-        "caption": "Grade VII Ganga student innovators with the STEM Statics mentor inside M.M. International School, Karnal after completing their interactive briefing.",
+        "caption": "Grade VII Ganga student innovators with the STEM Statics mentor at M.M. International School, Karnal after completing the hands-on workshop session.",
         "alt": "Grade VII students of M.M. International School, Karnal smiling with STEM Statics mentor"
       },
       {
         "src": "/assets/lab_workbench.jpg",
-        "caption": "Reference 4-in-1 multi-sensor Arduino workbench architecture (OLED, DHT11, HC-SR04, sound sensor, push buttons & LEDs) used across STEM Statics school programs.",
-        "alt": "Reference hands-on Arduino sensor workbench station used in STEM Statics labs"
+        "caption": "Reference 4-in-1 multi-sensor Arduino workbench architecture (OLED, DHT11, HC-SR04, sound sensor, push buttons & LEDs) featured in STEM Statics school workshops and lab programs.",
+        "alt": "Reference hands-on Arduino sensor workbench station used in STEM Statics workshops"
       }
     ],
     "sections": [
       {
-        "heading": "Turning Curiosity into Structured Lab Engineering",
+        "heading": "Turning Curiosity into Hands-On Workshop Engineering",
         "paragraphs": [
-          "The best way to spark a lifelong love for engineering is to replace passive slide lectures with real, tangible hardware right on day one. At M.M. International School, Karnal, STEM Statics (backed by Scientific Solution) conducted an engaging Robotics & STEM Lab Orientation Workshop designed to prepare students for practical, year-round robotics and electronics learning.",
-          "Rather than rushing straight into complex code, the session focused on building confidence, safety awareness, and team discipline — ensuring every student understands how modern microcontrollers, sensors, and actuators interact inside a real engineering laboratory."
+          "The best way to spark a lifelong love for engineering is to replace passive slide lectures with real, tangible hardware right on day one. At M.M. International School, Karnal, STEM Statics (backed by Scientific Solution) conducted an energetic Hands-On Robotics & STEM Workshop introducing students to practical electronics, sensors, and problem-solving.",
+          "Rather than rushing straight into complex theory, the workshop focused on building curiosity, 5V safety awareness, and teamwork — letting students experience how modern microcontrollers, sensors, and actuators come together in real working models."
         ]
       },
       {
-        "heading": "Inside the Orientation Session at MMIS Karnal",
+        "heading": "Inside the Workshop Session at MMIS Karnal",
         "paragraphs": [
-          "During the lab briefing, students gathered inside the school lab room to explore the complete workflow followed in a STEM Statics classroom. The mentor walked the batch through real hardware architecture, safe 5V power rules, clean breadboard wiring habits, and how 384+ structured projects replace crowded shared tables.",
-          "Students actively asked questions about autonomous cars, ultrasonic obstacle detection, environmental sensors, and how classroom Arduino circuits evolve into exhibition-ready IoT prototypes."
+          "During the interactive workshop session, students gathered to explore real hardware workflows, safe 5V power rules, clean breadboard wiring habits, and practical sensor applications demonstrated live by the STEM Statics mentor.",
+          "Students actively asked questions about autonomous cars, ultrasonic obstacle detection, environmental sensors, and how simple classroom Arduino builds scale into exhibition-ready IoT prototypes."
         ],
         "bullets": [
-          "Introduction to safe 5V DC / USB lab zones and polarity checks before powering circuits.",
-          "Understanding our structured Class 1–12 practical track so every learner builds hands-on.",
+          "Introduction to safe 5V DC / USB hardware handling and polarity checks before powering circuits.",
+          "Live exposure to our structured 384+ Class 1–12 project progression model.",
           "How pin-to-pin wired Help Books simplify breadboard connections and Arduino sketch uploads.",
-          "Overview of monthly build milestones leading up to annual school science exhibitions."
+          "Q&A on autonomous robotics, sensors, and annual school science exhibition projects."
         ]
       },
       {
         "heading": "Celebrating Grade VII Student Innovators",
         "paragraphs": [
-          "One of the standout moments from M.M. International School, Karnal was the energy and curiosity shown by the Grade VII students (Ganga section). Their enthusiasm during Q&A and eagerness to work collaboratively captured exactly what NEP 2020 experiential learning stands for.",
+          "One of the standout moments from the M.M. International School, Karnal workshop was the energy and curiosity shown by the Grade VII students (Ganga section). Their enthusiasm during Q&A and eagerness to work collaboratively captured exactly what NEP 2020 experiential learning stands for.",
           "With clear mentor guidance, students quickly saw that robotics is not just for competitions — it is a practical problem-solving skill combining physics, mathematics, logic, and real-world creativity."
         ]
       },
       {
-        "heading": "From Orientation to 384+ Guided School Builds",
+        "heading": "From a One-Day Workshop to 384+ Year-Round Projects",
         "paragraphs": [
-          "Every STEM Statics orientation sets the stage for our structured 10-month academic roadmap: Month 1 builds lab safety and multimeter fluency, Months 2–9 deliver 4 practical builds per month (32 projects per class every year across Classes 1 to 12 = 384+ total builds), and Month 10 culminates in the Annual STEM & Robotics Exhibition powered by our 50+ Major Club project bucket.",
-          "Because our Arduino and ESP32 programming workflows run cleanly offline without requiring high-speed Wi-Fi, schools in Karnal, Jind, Panipat, and across India achieve reliable weekly lab execution on standard campus computers."
+          "An engaging school workshop is often the spark that helps management visualize a full year-round Robotics & Composite Lab. Under our structured 10-month roadmap, Month 1 builds safety and multimeter fluency, Months 2–9 deliver 4 practical builds per month (32 projects per class across Classes 1 to 12 = 384+ total builds), and Month 10 culminates in the Annual STEM & Robotics Exhibition powered by our 50+ Major Club project bucket.",
+          "Because our Arduino and ESP32 programming workflows run cleanly offline without requiring high-speed Wi-Fi, schools in Karnal, Jind, Panipat, and across India achieve reliable weekly execution on standard campus computers."
         ]
       }
     ],
     "faqs": [
       {
-        "q": "Can STEM Statics host a similar robotics orientation workshop at our school in Karnal or Haryana?",
-        "a": "Yes! We conduct live on-campus robotics orientation sessions, hands-on Arduino bootcamps, and principal/faculty demos across Karnal, Jind, Panipat, Kurukshetra, Rohtak, Ambala, Delhi NCR, and Pan India."
+        "q": "Can STEM Statics host a similar hands-on robotics workshop at our school in Karnal or Haryana?",
+        "a": "Yes! We conduct live on-campus robotics workshops, hands-on Arduino bootcamps, and principal/faculty demos across Karnal, Jind, Panipat, Kurukshetra, Rohtak, Ambala, Delhi NCR, and Pan India."
       },
       {
         "q": "Do students need prior coding experience to attend a STEM Statics workshop?",

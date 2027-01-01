@@ -117,7 +117,7 @@ function renderBlogIndex(blogs) {
   return `${headBlock({
     title: 'Workshops, School Case Studies & Lab Guides Blog — STEM Statics',
     description:
-      'Read highlights from our Robotics & STEM Lab workshop at M.M. International School, Karnal, outdoor soil-moisture field labs at DPS Jind, and 22×27 Composite Science Lab planning guides.',
+      'Read highlights from our Hands-On Robotics & STEM Workshop at M.M. International School, Karnal, outdoor soil-moisture field labs at DPS Jind, and 22×27 Composite Science Lab planning guides.',
     canonical,
     ogImage: featured ? featured.coverImage : undefined,
     keywords: [
